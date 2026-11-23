@@ -1,0 +1,64 @@
+{
+  "temps_s": {
+    "P2 count (lecture S3A + json.loads)": 5.437,
+    "P2 répartition par statut": 1.422,
+    "P2 CA par ville (RDD, sans cache)": 0.508,
+    "P2 count ENDED (remplissage du cache)": 0.432,
+    "P2 durée moyenne (reduceByKey somme/nombre)": 0.427,
+    "P2 durée moyenne (aggregateByKey)": 0.339,
+    "P2 top 5 stations (takeOrdered)": 0.367
+  },
+  "nb_evenements": 50000,
+  "statuts": {
+    "FAULT_REPORTED": 384,
+    "UNLOCKED": 15960,
+    "RESERVED": 16847,
+    "ENDED": 15918,
+    "CANCELLED": 891
+  },
+  "ca_par_ville": {
+    "Rabat": 57259.36,
+    "Tanger": 46185.24,
+    "Marrakech": 59185.71,
+    "Casablanca": 114023.63
+  },
+  "duree_moyenne_s": {
+    "Casablanca/BIKE": 1674.0,
+    "Casablanca/EBIKE": 1273.1,
+    "Casablanca/SCOOTER": 1372.3,
+    "Marrakech/BIKE": 1501.5,
+    "Marrakech/EBIKE": 1049.1,
+    "Marrakech/SCOOTER": 1077.8,
+    "Rabat/BIKE": 1413.4,
+    "Rabat/EBIKE": 1044.5,
+    "Rabat/SCOOTER": 1140.7,
+    "Tanger/BIKE": 1417.3,
+    "Tanger/EBIKE": 1007.0,
+    "Tanger/SCOOTER": 1072.7
+  },
+  "top5_depart": [
+    [
+      "S-MAR-002",
+      168
+    ],
+    [
+      "S-MAR-004",
+      160
+    ],
+    [
+      "S-MAR-005",
+      152
+    ],
+    [
+      "S-CAS-001",
+      147
+    ],
+    [
+      "S-MAR-001",
+      137
+    ]
+  ],
+  "nb_uniques": 49040,
+  "nb_termines_uniques": 15612,
+  "stages_dernier_job": 2
+}

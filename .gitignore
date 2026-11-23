@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+# Données générées (reproductibles avec producer.py, graine 42)
+data/trips_history.jsonl

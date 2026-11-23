@@ -1,0 +1,46 @@
+# ============================================================================
+# Image Jupyter + PySpark (Driver Spark du projet Pedali.ma)
+# ----------------------------------------------------------------------------
+# Python 3.8 : OBLIGATOIRE. Les Workers (image apache/spark:3.5.6, Ubuntu 20.04)
+# exécutent Python 3.8.10. PySpark exige la même version mineure côté Driver et
+# côté Executors (sinon PYTHON_VERSION_MISMATCH dès qu'une lambda ou une UDF
+# s'exécute sur un Worker).
+# ============================================================================
+FROM python:3.8-slim-bookworm
+
+# Java 17 (Spark 3.5 supporte Java 8/11/17) + curl pour télécharger les jars
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends openjdk-17-jre-headless curl procps && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+# Connecteur S3A (MinIO) téléchargé une fois pour toutes au build :
+#  - hadoop-aws 3.3.4 = même version que le Hadoop embarqué par Spark 3.5.6
+#  - aws-java-sdk-bundle 1.12.262 = version exacte attendue par hadoop-aws 3.3.4
+# Spark les distribue ensuite aux Executors via spark.jars (aucun téléchargement
+# Ivy à chaque démarrage de session, fonctionne hors ligne).
+RUN mkdir -p /opt/jars && \
+    curl -fsSL -o /opt/jars/hadoop-aws-3.3.4.jar \
+      https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar && \
+    curl -fsSL -o /opt/jars/aws-java-sdk-bundle-1.12.262.jar \
+      https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+
+RUN pip install --no-cache-dir \
+    pyspark==3.5.6 \
+    jupyterlab \
+    nbconvert \
+    boto3 \
+    kafka-python
+
+WORKDIR /home/jovyan/work
+
+# 8888 : JupyterLab ; 4040-4042 : Spark UI de l'application (DAG, stages, SQL)
+EXPOSE 8888 4040 4041 4042
+
+ENV JUPYTER_TOKEN=pedali123
+# Les Workers utiliseront "python3" (3.8.10) ; le Driver utilise le Python de l'image (3.8)
+ENV PYSPARK_PYTHON=python3
+
+CMD ["sh", "-c", "jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token=$JUPYTER_TOKEN"]

@@ -1,0 +1,191 @@
+{
+  "temps_s": {
+    "P3 CA par ville (DataFrame)": 0.123,
+    "P3 CA par ville (SQL)": 0.092,
+    "P3 jointure + agrégation (BroadcastHashJoin)": 0.101,
+    "P3 jointure + agrégation (SortMergeJoin forcé)": 0.175,
+    "P3 trip_band UDF Python": 0.297,
+    "P3 trip_band when/otherwise": 0.225,
+    "P3 écriture Silver (Parquet partitionné par city)": 7.478
+  },
+  "ca_par_ville_df": {
+    "Casablanca": 114023.63,
+    "Marrakech": 59185.71,
+    "Rabat": 57259.36,
+    "Tanger": 46185.24
+  },
+  "jointure_zone_ville": [
+    {
+      "zone_type": "centre_affaires",
+      "city": "Casablanca",
+      "nb_trajets": 2310,
+      "ca_mad": 42973.23
+    },
+    {
+      "zone_type": "residentiel",
+      "city": "Casablanca",
+      "nb_trajets": 1702,
+      "ca_mad": 39559.23
+    },
+    {
+      "zone_type": "commercial",
+      "city": "Casablanca",
+      "nb_trajets": 859,
+      "ca_mad": 12019.79
+    },
+    {
+      "zone_type": "tourisme",
+      "city": "Casablanca",
+      "nb_trajets": 455,
+      "ca_mad": 6846.19
+    },
+    {
+      "zone_type": "gare",
+      "city": "Casablanca",
+      "nb_trajets": 351,
+      "ca_mad": 6194.81
+    },
+    {
+      "zone_type": "plage",
+      "city": "Casablanca",
+      "nb_trajets": 180,
+      "ca_mad": 3886.44
+    },
+    {
+      "zone_type": "universite",
+      "city": "Casablanca",
+      "nb_trajets": 99,
+      "ca_mad": 2543.94
+    },
+    {
+      "zone_type": "tourisme",
+      "city": "Marrakech",
+      "nb_trajets": 1221,
+      "ca_mad": 18743.74
+    },
+    {
+      "zone_type": "residentiel",
+      "city": "Marrakech",
+      "nb_trajets": 897,
+      "ca_mad": 18609.43
+    },
+    {
+      "zone_type": "centre_affaires",
+      "city": "Marrakech",
+      "nb_trajets": 882,
+      "ca_mad": 13240.35
+    },
+    {
+      "zone_type": "universite",
+      "city": "Marrakech",
+      "nb_trajets": 247,
+      "ca_mad": 3918.11
+    },
+    {
+      "zone_type": "gare",
+      "city": "Marrakech",
+      "nb_trajets": 205,
+      "ca_mad": 2540.5
+    },
+    {
+      "zone_type": "commercial",
+      "city": "Marrakech",
+      "nb_trajets": 180,
+      "ca_mad": 2133.58
+    },
+    {
+      "zone_type": "residentiel",
+      "city": "Rabat",
+      "nb_trajets": 1066,
+      "ca_mad": 19928.51
+    },
+    {
+      "zone_type": "centre_affaires",
+      "city": "Rabat",
+      "nb_trajets": 1102,
+      "ca_mad": 18806.32
+    },
+    {
+      "zone_type": "universite",
+      "city": "Rabat",
+      "nb_trajets": 297,
+      "ca_mad": 5233.18
+    },
+    {
+      "zone_type": "commercial",
+      "city": "Rabat",
+      "nb_trajets": 352,
+      "ca_mad": 4601.37
+    },
+    {
+      "zone_type": "tourisme",
+      "city": "Rabat",
+      "nb_trajets": 334,
+      "ca_mad": 4575.43
+    },
+    {
+      "zone_type": "gare",
+      "city": "Rabat",
+      "nb_trajets": 198,
+      "ca_mad": 2673.68
+    },
+    {
+      "zone_type": "plage",
+      "city": "Rabat",
+      "nb_trajets": 104,
+      "ca_mad": 1440.87
+    },
+    {
+      "zone_type": "residentiel",
+      "city": "Tanger",
+      "nb_trajets": 872,
+      "ca_mad": 16379.14
+    },
+    {
+      "zone_type": "centre_affaires",
+      "city": "Tanger",
+      "nb_trajets": 958,
+      "ca_mad": 14866.22
+    },
+    {
+      "zone_type": "tourisme",
+      "city": "Tanger",
+      "nb_trajets": 321,
+      "ca_mad": 5079.26
+    },
+    {
+      "zone_type": "plage",
+      "city": "Tanger",
+      "nb_trajets": 288,
+      "ca_mad": 3920.94
+    },
+    {
+      "zone_type": "gare",
+      "city": "Tanger",
+      "nb_trajets": 204,
+      "ca_mad": 2424.68
+    },
+    {
+      "zone_type": "commercial",
+      "city": "Tanger",
+      "nb_trajets": 181,
+      "ca_mad": 2337.68
+    },
+    {
+      "zone_type": "universite",
+      "city": "Tanger",
+      "nb_trajets": 53,
+      "ca_mad": 1177.32
+    }
+  ],
+  "trip_band": {
+    "long": 3801,
+    "court": 4805,
+    "moyen": 7312
+  },
+  "silver": {
+    "evenements": 49040,
+    "termines": 15612,
+    "orphelins_arrivee": 28
+  }
+}
