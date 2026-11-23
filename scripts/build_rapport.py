@@ -41,6 +41,12 @@ figcaption { font-size: 8.5pt; color: #555; font-style: italic; margin-top: 3px;
 
 
 def main():
+    # Usage : build_rapport.py [source.md]  (défaut : rapport/rapport_jalon1.md)
+    import sys
+    global SOURCE, SORTIE
+    if len(sys.argv) > 1:
+        SOURCE = os.path.abspath(sys.argv[1])
+        SORTIE = os.path.splitext(SOURCE)[0] + ".html"
     with open(SOURCE, encoding="utf-8") as f:
         md = f.read()
     convertir = mistune.create_markdown(escape=False, plugins=["table", "strikethrough"])
