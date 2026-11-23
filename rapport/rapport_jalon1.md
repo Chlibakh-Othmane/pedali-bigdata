@@ -1,6 +1,6 @@
 # Pedali.ma — Rapport du jalon 1 (Parties 1, 2 et 3)
 
-Écosystème Big Data 2 — EMSI Rabat, 5e année IA & Data Science — binôme : Othmane / _(binôme)_
+Écosystème Big Data 2 — EMSI Rabat, 5e année IA & Data Science — binôme : **CHLIBAKH Othmane** et **NABIL Sara**
 
 > Volume visé pour ce jalon : environ 4 pages sur les 10 du rapport final (6 parties).
 > Tous les chiffres viennent des exécutions réelles (`rapport/mesures/*.json`, graine 42). Temps : médiane de 3 à 5 exécutions, chaque notebook seul sur le cluster (2 Executors × 2 cœurs).

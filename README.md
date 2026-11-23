@@ -1,5 +1,7 @@
 # Pedali.ma — Plateforme Big Data (Écosystème Big Data 2, EMSI 5e année)
 
+Binôme : **CHLIBAKH Othmane** et **NABIL Sara**
+
 Plateforme Big Data pour un service de vélos et trottinettes en libre-service
 (Casablanca, Rabat, Marrakech, Tanger) : Kafka → Spark → MinIO (Bronze / Silver / Gold).
 
