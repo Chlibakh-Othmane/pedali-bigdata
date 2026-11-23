@@ -14,14 +14,25 @@
 # | Bus | `pedali-kafka` (9092, KRaft) | topic `trips` (3 partitions) |
 
 # %%
+import os
 import sys
-sys.path.insert(0, "/home/jovyan/work/scripts")  # module commun pedali_spark.py
+
+# Ce code doit s'exécuter DANS le conteneur pedali-jupyter : c'est là que se trouvent
+# le module commun (scripts/pedali_spark.py), les jars S3A et le réseau Docker
+# (spark-master, minio, kafka). Un noyau Python Windows local (VS Code + .venv) ne peut pas.
+SCRIPTS = "/home/jovyan/work/scripts"
+if not os.path.isdir(SCRIPTS):
+    raise RuntimeError(
+        "Noyau hors du conteneur pedali-jupyter. Ouvrez ce notebook dans JupyterLab "
+        "(http://localhost:8888, token pedali123) ou, dans VS Code : Select Kernel > "
+        "Existing Jupyter Server > http://localhost:8888/?token=pedali123")
+sys.path.insert(0, SCRIPTS)  # module commun pedali_spark.py
 
 import json
 import platform
 import urllib.request
 
-from pedali_spark import get_spark, wait_for_executors, LAKE, S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY
+from pedali_spark import get_spark, wait_for_executors, ui_locale, LAKE, S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY
 
 # %% [markdown]
 # ## 1. SparkSession connectée au Master
@@ -44,7 +55,7 @@ print("applicationId         :", sc.applicationId)
 print("Executors enregistrés :", nb_exec)
 print("defaultParallelism    :", sc.defaultParallelism)
 print("Python du Driver      :", platform.python_version())
-print("Spark UI (Driver)     :", sc.uiWebUrl, "-> depuis Windows : http://localhost:4040")
+print("Spark UI (Driver)     :", sc.uiWebUrl, "-> depuis Windows :", ui_locale(spark))
 
 # %% [markdown]
 # ## 2. Détail des Executors (API REST de la Spark UI)
@@ -52,7 +63,8 @@ print("Spark UI (Driver)     :", sc.uiWebUrl, "-> depuis Windows : http://localh
 # (un par Worker, 2 cœurs et 1 Go chacun).
 
 # %%
-url = "http://localhost:4040/api/v1/applications/{}/executors".format(sc.applicationId)
+# sc.uiWebUrl = vraie adresse de la UI de CETTE application (le port 4040 peut être pris)
+url = "{}/api/v1/applications/{}/executors".format(sc.uiWebUrl, sc.applicationId)
 for ex in json.load(urllib.request.urlopen(url)):
     print("{:<8s} hôte={:<16s} cœurs={}  mémoire stockage={:.0f} Mo".format(
         ex["id"], ex["hostPort"].split(":")[0], ex["totalCores"], ex["maxMemory"] / 1024 ** 2))

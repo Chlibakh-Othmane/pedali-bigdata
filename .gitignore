@@ -6,3 +6,6 @@ metastore_db/
 derby.log
 # Données générées (reproductibles avec producer.py, graine 42)
 data/trips_history.jsonl
+.venv/
+rapport/rapport_jalon1.html
+notebooks/*-jvsc-*.ipynb

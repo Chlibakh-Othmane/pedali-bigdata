@@ -13,8 +13,19 @@
 # objet partagé (S3A) est accessible à tous les nœuds.
 
 # %%
+import os
 import sys
-sys.path.insert(0, "/home/jovyan/work/scripts")
+
+# Ce code doit s'exécuter DANS le conteneur pedali-jupyter : c'est là que se trouvent
+# le module commun (scripts/pedali_spark.py), les jars S3A et le réseau Docker
+# (spark-master, minio, kafka). Un noyau Python Windows local (VS Code + .venv) ne peut pas.
+SCRIPTS = "/home/jovyan/work/scripts"
+if not os.path.isdir(SCRIPTS):
+    raise RuntimeError(
+        "Noyau hors du conteneur pedali-jupyter. Ouvrez ce notebook dans JupyterLab "
+        "(http://localhost:8888, token pedali123) ou, dans VS Code : Select Kernel > "
+        "Existing Jupyter Server > http://localhost:8888/?token=pedali123")
+sys.path.insert(0, SCRIPTS)  # module commun pedali_spark.py
 
 import json
 from operator import add

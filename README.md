@@ -78,6 +78,17 @@ docker exec pedali-jupyter jupyter nbconvert --to notebook --execute --inplace n
 docker exec pedali-minio mc ls --recursive local/lake/
 ```
 
+**Règle d'or : un seul notebook allumé à la fois.** Chaque session prend 4 des 8 cœurs ;
+une troisième resterait en `WAITING` (voir http://localhost:8080). Arrêter le noyau
+(*Kernel → Shut Down Kernel*) avant d'ouvrir le notebook suivant.
+
+Régénérer le rapport PDF (Markdown → HTML dans le conteneur, puis impression par Edge) :
+
+```powershell
+docker exec -w /home/jovyan/work pedali-jupyter python scripts/build_rapport.py
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\rapport\rapport_jalon1.pdf" "file:///$($PWD -replace '\\','/')/rapport/rapport_jalon1.html"
+```
+
 Les scripts peuvent aussi être lancés directement :
 `docker exec -w /home/jovyan/work pedali-jupyter python scripts/partie2_rdd.py`.
 

@@ -1,12 +1,12 @@
 {
   "temps_s": {
-    "P2 count (lecture S3A + json.loads)": 5.437,
-    "P2 répartition par statut": 1.422,
-    "P2 CA par ville (RDD, sans cache)": 0.508,
-    "P2 count ENDED (remplissage du cache)": 0.432,
-    "P2 durée moyenne (reduceByKey somme/nombre)": 0.427,
-    "P2 durée moyenne (aggregateByKey)": 0.339,
-    "P2 top 5 stations (takeOrdered)": 0.367
+    "P2 count (lecture S3A + json.loads)": 4.263,
+    "P2 répartition par statut": 0.835,
+    "P2 CA par ville (RDD, sans cache)": 0.341,
+    "P2 count ENDED (remplissage du cache)": 0.293,
+    "P2 durée moyenne (reduceByKey somme/nombre)": 0.233,
+    "P2 durée moyenne (aggregateByKey)": 0.227,
+    "P2 top 5 stations (takeOrdered)": 0.196
   },
   "nb_evenements": 50000,
   "statuts": {

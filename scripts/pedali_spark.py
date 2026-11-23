@@ -88,14 +88,29 @@ def wait_for_executors(spark, expected=2, timeout_s=60):
     enregistrés, il vaut le nombre total de cœurs alloués (4).
     """
     sc = spark.sparkContext
+    print("Spark UI de cette application :", ui_locale(spark))
     deadline = time.time() + timeout_s
+    n = 0
     while time.time() < deadline:
         # getExecutorMemoryStatus contient aussi le Driver -> on retire 1
         n = sc._jsc.sc().getExecutorMemoryStatus().size() - 1
         if n >= expected:
             return n
         time.sleep(1)
-    return sc._jsc.sc().getExecutorMemoryStatus().size() - 1
+    if n == 0:
+        # Cas typique : un autre notebook garde sa SparkSession et occupe les 8 cœurs
+        raise RuntimeError(
+            "Aucun Executor attribué après {} s : le cluster est occupé par une autre "
+            "application (voir http://localhost:8080, état WAITING). Arrêtez les autres "
+            "noyaux (Kernel > Shut Down All Kernels) puis relancez ce notebook.".format(timeout_s))
+    return n
+
+
+def ui_locale(spark):
+    """URL de la Spark UI de CETTE application vue depuis Windows (4040, ou 4041/4042
+    si le port 4040 est déjà pris par une autre application)."""
+    port = spark.sparkContext.uiWebUrl.rsplit(":", 1)[-1]
+    return "http://localhost:" + port
 
 
 class Chrono:

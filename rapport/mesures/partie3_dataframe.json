@@ -1,12 +1,12 @@
 {
   "temps_s": {
-    "P3 CA par ville (DataFrame)": 0.123,
-    "P3 CA par ville (SQL)": 0.092,
-    "P3 jointure + agrégation (BroadcastHashJoin)": 0.101,
-    "P3 jointure + agrégation (SortMergeJoin forcé)": 0.175,
-    "P3 trip_band UDF Python": 0.297,
-    "P3 trip_band when/otherwise": 0.225,
-    "P3 écriture Silver (Parquet partitionné par city)": 7.478
+    "P3 CA par ville (DataFrame)": 0.068,
+    "P3 CA par ville (SQL)": 0.055,
+    "P3 jointure + agrégation (BroadcastHashJoin)": 0.073,
+    "P3 jointure + agrégation (SortMergeJoin forcé)": 0.122,
+    "P3 trip_band UDF Python": 0.199,
+    "P3 trip_band when/otherwise": 0.136,
+    "P3 écriture Silver (Parquet partitionné par city)": 4.366
   },
   "ca_par_ville_df": {
     "Casablanca": 114023.63,
