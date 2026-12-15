@@ -1,6 +1,6 @@
 {
-  "temps_s": {"construction": 4.771670259, "degres": 0.0340972, "pagerank_20_iter": 5.619284574,
-              "connected_components": 0.657308998, "shortest_paths": 0.588834498},
+  "temps_s": {"construction": 5.604002094, "degres": 0.0757387, "pagerank_20_iter": 6.581189891,
+              "connected_components": 0.776145499, "shortest_paths": 0.879461299},
   "nb_sommets": 400, "nb_aretes": 15207,
   "nb_composantes": 4,
   "stations_reference": ["S-CAS-001 (Casablanca)", "S-MAR-001 (Marrakech)", "S-RAB-001 (Rabat)", "S-TNG-001 (Tanger)"],

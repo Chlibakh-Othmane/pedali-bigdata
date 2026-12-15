@@ -1,0 +1,15 @@
+[2026-12-15 14:39:14 UTC]     0B history/
+[2026-12-15 14:39:14 UTC]     0B stations/
+[2026-12-15 14:39:14 UTC]     0B trips_raw/
+[2026-12-15 14:39:15 UTC]     0B trips_clean/
+[2026-12-15 14:39:15 UTC]     0B trips_history/
+[2026-12-15 14:39:15 UTC]     0B graph_analysis/
+[2026-12-15 14:39:15 UTC]     0B kpi_city_10min/
+[2026-12-15 14:39:15 UTC]     0B kpi_city_sliding/
+[2026-12-15 14:39:15 UTC]     0B user_sessions/
+[2026-12-15 14:39:16 UTC]     0B bronze_trips_raw/
+[2026-12-15 14:39:16 UTC]     0B gold_kpi_city_10min/
+[2026-12-15 14:39:16 UTC]     0B gold_kpi_city_sliding/
+[2026-12-15 14:39:16 UTC]     0B gold_user_sessions/
+[2026-12-15 14:39:16 UTC]     0B graphframes/
+[2026-12-15 14:39:16 UTC]     0B silver_trips_clean/

@@ -1,0 +1,7 @@
+
+Consumer group 'pedali-consumer-classique' has no active members.
+
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-consumer-classique trips           2          2707            882308          879601          -               -               -
+pedali-consumer-classique trips           1          293             877101          876808          -               -               -
+pedali-consumer-classique trips           0          0               881423          881423          -               -               -

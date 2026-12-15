@@ -1,9 +1,9 @@
 {
   "temps_s": {
-    "motif aller-retour": 0.21,
-    "motif boucle 3 stations": 0.336,
-    "degrés GraphFrames (in/out)": 0.694,
-    "PageRank GraphFrames (20 itérations)": 5.669
+    "motif aller-retour": 0.328,
+    "motif boucle 3 stations": 0.419,
+    "degrés GraphFrames (in/out)": 1.114,
+    "PageRank GraphFrames (20 itérations)": 10.194
   },
   "controle_par_ville": [
     {
@@ -59,7 +59,7 @@
     {
       "city": "Tanger",
       "station_a": "S-TNG-030",
-      "station_b": "S-TNG-045",
+      "station_b": "S-TNG-049",
       "station_c": "S-TNG-038",
       "flux_min": 5,
       "total": 16
@@ -67,7 +67,7 @@
     {
       "city": "Tanger",
       "station_a": "S-TNG-030",
-      "station_b": "S-TNG-049",
+      "station_b": "S-TNG-045",
       "station_c": "S-TNG-038",
       "flux_min": 5,
       "total": 16

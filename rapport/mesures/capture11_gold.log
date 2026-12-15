@@ -1,0 +1,98 @@
+26/12/15 14:37:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 14:37:37 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Spark UI de cette application : http://localhost:4040
+Spark 3.5.6 | stations : 400
+26/12/15 14:38:30 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Silver trips_clean : 30299 lignes
++----------+---------+-----+--------------+--------+--------+
+|city      |CANCELLED|ENDED|FAULT_REPORTED|RESERVED|UNLOCKED|
++----------+---------+-----+--------------+--------+--------+
+|Casablanca|221      |3533 |91            |3857    |3643    |
+|Marrakech |110      |2252 |55            |2419    |2299    |
+|Rabat     |119      |2017 |54            |2197    |2072    |
+|Tanger    |120      |1661 |51            |1824    |1704    |
++----------+---------+-----+--------------+--------+--------+
+
+
+=== Gold kpi_city_10min : 16 lignes ===
++-------------------+-------------------+----------+-------------------+--------+-----------+
+|window_start       |window_end         |city      |nb_trajets_termines|ca_mad  |duree_moy_s|
++-------------------+-------------------+----------+-------------------+--------+-----------+
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Rabat     |632                |9085.14 |975.2      |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Casablanca|1145               |18759.33|1151.0     |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Marrakech |727                |10294.23|1030.0     |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Tanger    |571                |8484.07 |1002.8     |
+|2026-12-15 12:00:00|2026-12-15 12:10:00|Marrakech |883                |12583.68|1008.1     |
+|2026-12-15 12:00:00|2026-12-15 12:10:00|Casablanca|1324               |21042.12|1134.9     |
+|2026-12-15 12:00:00|2026-12-15 12:10:00|Rabat     |780                |11037.73|960.1      |
+|2026-12-15 12:00:00|2026-12-15 12:10:00|Tanger    |595                |8130.37 |928.7      |
+|2026-12-15 11:50:00|2026-12-15 12:00:00|Casablanca|1005               |16004.88|1109.1     |
+|2026-12-15 11:50:00|2026-12-15 12:00:00|Tanger    |470                |6513.86 |953.9      |
+|2026-12-15 11:50:00|2026-12-15 12:00:00|Marrakech |612                |8356.98 |964.1      |
+|2026-12-15 11:50:00|2026-12-15 12:00:00|Rabat     |575                |8195.12 |958.5      |
++-------------------+-------------------+----------+-------------------+--------+-----------+
+only showing top 12 rows
+
+
+=== Gold kpi_city_sliding : 36 lignes ===
++-------------------+-------------------+----------+-------------+---------+--------------+-----------+---------------+
+|window_start       |window_end         |city      |nb_evenements|nb_pannes|nb_annulations|taux_pannes|taux_annulation|
++-------------------+-------------------+----------+-------------+---------+--------------+-----------+---------------+
+|2026-12-15 12:15:00|2026-12-15 12:25:00|Marrakech |983          |5        |20            |0.0051     |0.0203         |
+|2026-12-15 12:15:00|2026-12-15 12:25:00|Casablanca|1512         |13       |18            |0.0086     |0.0119         |
+|2026-12-15 12:15:00|2026-12-15 12:25:00|Tanger    |721          |11       |20            |0.0153     |0.0277         |
+|2026-12-15 12:15:00|2026-12-15 12:25:00|Rabat     |813          |8        |10            |0.0098     |0.0123         |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Rabat     |1965         |14       |32            |0.0071     |0.0163         |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Casablanca|3641         |35       |63            |0.0096     |0.0173         |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Marrakech |2296         |17       |31            |0.0074     |0.0135         |
+|2026-12-15 12:10:00|2026-12-15 12:20:00|Tanger    |1731         |19       |48            |0.011      |0.0277         |
+|2026-12-15 12:05:00|2026-12-15 12:15:00|Casablanca|4252         |37       |89            |0.0087     |0.0209         |
+|2026-12-15 12:05:00|2026-12-15 12:15:00|Rabat     |2402         |15       |40            |0.0062     |0.0167         |
+|2026-12-15 12:05:00|2026-12-15 12:15:00|Tanger    |2028         |18       |51            |0.0089     |0.0251         |
+|2026-12-15 12:05:00|2026-12-15 12:15:00|Marrakech |2696         |22       |36            |0.0082     |0.0134         |
++-------------------+-------------------+----------+-------------+---------+--------------+-----------+---------------+
+only showing top 12 rows
+
+
+=== Gold user_sessions : 12536 lignes ===
++-------------------+-------------------+-------+----------+----------+---------------+
+|session_debut      |session_fin        |user_id|city      |nb_trajets|duree_session_s|
++-------------------+-------------------+-------+----------+----------+---------------+
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-37048|Rabat     |1         |0              |
+|2026-12-15 12:07:24|2026-12-15 12:15:29|U-35348|Casablanca|2         |185            |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-32783|Casablanca|1         |0              |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-34051|Rabat     |1         |0              |
+|2026-12-15 12:07:47|2026-12-15 12:15:29|U-34262|Casablanca|1         |162            |
+|2026-12-15 12:10:02|2026-12-15 12:15:29|U-11887|Marrakech |1         |27             |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-44592|Casablanca|1         |0              |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-21476|Rabat     |1         |0              |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-40730|Casablanca|1         |0              |
+|2026-12-15 12:10:29|2026-12-15 12:15:29|U-23305|Rabat     |1         |0              |
+|2026-12-15 12:02:00|2026-12-15 12:15:29|U-33310|Tanger    |2         |509            |
+|2026-12-15 12:08:10|2026-12-15 12:15:28|U-24135|Marrakech |2         |138            |
++-------------------+-------------------+-------+----------+----------+---------------+
+only showing top 12 rows
+
+
+=== DESCRIBE HISTORY delta.`s3a://lake/gold/kpi_city_10min` ===
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+|version|          timestamp|operation|                                         operationParameters|                                            operationMetrics|
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+|     88|2026-12-15 12:18:39|    MERGE|{predicate -> ["((city#223205 = city#111246) AND (window_...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|     87|2026-12-15 12:18:26|    MERGE|{predicate -> ["((city#219500 = city#111246) AND (window_...|{numTargetRowsCopied -> 5, numTargetRowsDeleted -> 0, num...|
+|     86|2026-12-15 12:18:10|    MERGE|{predicate -> ["((city#215365 = city#111246) AND (window_...|{numTargetRowsCopied -> 5, numTargetRowsDeleted -> 0, num...|
+|     85|2026-12-15 12:17:56|    MERGE|{predicate -> ["((city#211584 = city#111246) AND (window_...|{numTargetRowsCopied -> 5, numTargetRowsDeleted -> 0, num...|
+|     84|2026-12-15 12:17:40|    MERGE|{predicate -> ["((city#207679 = city#111246) AND (window_...|{numTargetRowsCopied -> 5, numTargetRowsDeleted -> 0, num...|
+|     83|2026-12-15 12:17:24|    MERGE|{predicate -> ["((city#204022 = city#111246) AND (window_...|{numTargetRowsCopied -> 5, numTargetRowsDeleted -> 0, num...|
+|     82|2026-12-15 12:17:10|    MERGE|{predicate -> ["((city#200791 = city#111246) AND (window_...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|     81|2026-12-15 12:17:02|    MERGE|{predicate -> ["((city#196890 = city#111246) AND (window_...|{numTargetRowsCopied -> 7, numTargetRowsDeleted -> 0, num...|
+|     80|2026-12-15 12:16:37|    MERGE|{predicate -> ["((city#192153 = city#111246) AND (window_...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|     79|2026-12-15 12:16:20|    MERGE|{predicate -> ["((city#188094 = city#111246) AND (window_...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|     78|2026-12-15 12:16:04|    MERGE|{predicate -> ["((city#184189 = city#111246) AND (window_...|{numTargetRowsCopied -> 7, numTargetRowsDeleted -> 0, num...|
+|     77|2026-12-15 12:15:50|    MERGE|{predicate -> ["((city#179949 = city#111246) AND (window_...|{numTargetRowsCopied -> 7, numTargetRowsDeleted -> 0, num...|
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+only showing top 12 rows
+
+Mesures enregistrées dans /home/jovyan/work/rapport/mesures/partie5_gold.json

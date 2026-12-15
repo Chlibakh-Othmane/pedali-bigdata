@@ -2,19 +2,19 @@
   "silver_par_ville": [
     {
       "city": "Tanger",
-      "count": 5090
+      "count": 5360
     },
     {
       "city": "Marrakech",
-      "count": 6761
-    },
-    {
-      "city": "Casablanca",
-      "count": 10794
+      "count": 7135
     },
     {
       "city": "Rabat",
-      "count": 6137
+      "count": 6459
+    },
+    {
+      "city": "Casablanca",
+      "count": 11345
     }
   ],
   "kpi_city_10min": [
@@ -85,18 +85,18 @@
     {
       "window_start": "2026-12-15 11:50:00",
       "window_end": "2026-12-15 12:00:00",
-      "city": "Casablanca",
-      "nb_trajets_termines": 1005,
-      "ca_mad": 16004.88,
-      "duree_moy_s": 1109.1
-    },
-    {
-      "window_start": "2026-12-15 11:50:00",
-      "window_end": "2026-12-15 12:00:00",
       "city": "Tanger",
       "nb_trajets_termines": 470,
       "ca_mad": 6513.86,
       "duree_moy_s": 953.9
+    },
+    {
+      "window_start": "2026-12-15 11:50:00",
+      "window_end": "2026-12-15 12:00:00",
+      "city": "Casablanca",
+      "nb_trajets_termines": 1005,
+      "ca_mad": 16004.88,
+      "duree_moy_s": 1109.1
     },
     {
       "window_start": "2026-12-15 11:50:00",
@@ -119,22 +119,22 @@
     {
       "window_start": "2026-12-15 12:15:00",
       "window_end": "2026-12-15 12:25:00",
-      "city": "Tanger",
-      "nb_evenements": 721,
-      "nb_pannes": 11,
-      "nb_annulations": 20,
-      "taux_pannes": 0.0153,
-      "taux_annulation": 0.0277
-    },
-    {
-      "window_start": "2026-12-15 12:15:00",
-      "window_end": "2026-12-15 12:25:00",
       "city": "Casablanca",
       "nb_evenements": 1512,
       "nb_pannes": 13,
       "nb_annulations": 18,
       "taux_pannes": 0.0086,
       "taux_annulation": 0.0119
+    },
+    {
+      "window_start": "2026-12-15 12:15:00",
+      "window_end": "2026-12-15 12:25:00",
+      "city": "Tanger",
+      "nb_evenements": 721,
+      "nb_pannes": 11,
+      "nb_annulations": 20,
+      "taux_pannes": 0.0153,
+      "taux_annulation": 0.0277
     },
     {
       "window_start": "2026-12-15 12:15:00",
@@ -199,16 +199,6 @@
     {
       "window_start": "2026-12-15 12:05:00",
       "window_end": "2026-12-15 12:15:00",
-      "city": "Casablanca",
-      "nb_evenements": 4252,
-      "nb_pannes": 37,
-      "nb_annulations": 89,
-      "taux_pannes": 0.0087,
-      "taux_annulation": 0.0209
-    },
-    {
-      "window_start": "2026-12-15 12:05:00",
-      "window_end": "2026-12-15 12:15:00",
       "city": "Rabat",
       "nb_evenements": 2402,
       "nb_pannes": 15,
@@ -219,22 +209,32 @@
     {
       "window_start": "2026-12-15 12:05:00",
       "window_end": "2026-12-15 12:15:00",
-      "city": "Tanger",
-      "nb_evenements": 2028,
-      "nb_pannes": 18,
-      "nb_annulations": 51,
-      "taux_pannes": 0.0089,
-      "taux_annulation": 0.0251
-    },
-    {
-      "window_start": "2026-12-15 12:05:00",
-      "window_end": "2026-12-15 12:15:00",
       "city": "Marrakech",
       "nb_evenements": 2696,
       "nb_pannes": 22,
       "nb_annulations": 36,
       "taux_pannes": 0.0082,
       "taux_annulation": 0.0134
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Casablanca",
+      "nb_evenements": 4252,
+      "nb_pannes": 37,
+      "nb_annulations": 89,
+      "taux_pannes": 0.0087,
+      "taux_annulation": 0.0209
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Tanger",
+      "nb_evenements": 2028,
+      "nb_pannes": 18,
+      "nb_annulations": 51,
+      "taux_pannes": 0.0089,
+      "taux_annulation": 0.0251
     }
   ],
   "user_sessions": [
@@ -257,6 +257,14 @@
     {
       "session_debut": "2026-12-15 12:10:29",
       "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-32783",
+      "city": "Casablanca",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
       "user_id": "U-37048",
       "city": "Rabat",
       "nb_trajets": 1,
@@ -265,8 +273,8 @@
     {
       "session_debut": "2026-12-15 12:10:29",
       "session_fin": "2026-12-15 12:15:29",
-      "user_id": "U-32783",
-      "city": "Casablanca",
+      "user_id": "U-23305",
+      "city": "Rabat",
       "nb_trajets": 1,
       "duree_session_s": 0
     },
@@ -277,14 +285,6 @@
       "city": "Casablanca",
       "nb_trajets": 1,
       "duree_session_s": 162
-    },
-    {
-      "session_debut": "2026-12-15 12:10:29",
-      "session_fin": "2026-12-15 12:15:29",
-      "user_id": "U-23305",
-      "city": "Rabat",
-      "nb_trajets": 1,
-      "duree_session_s": 0
     },
     {
       "session_debut": "2026-12-15 12:10:29",

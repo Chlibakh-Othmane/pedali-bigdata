@@ -1,0 +1,12 @@
+[2026-12-15 14:33:40 UTC] 3.7KiB STANDARD type_resultat=alertes_reequilibrage/city=Marrakech/part-00000-d23c8651-a5b7-40dc-866e-6a88e76605e0.c000.snappy.parquet
+[2026-12-15 14:33:26 UTC] 5.5KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00000-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:27 UTC] 5.7KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00001-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:27 UTC] 5.6KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00002-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:27 UTC] 5.6KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00003-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:28 UTC] 5.8KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00004-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:28 UTC] 5.6KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00005-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:28 UTC] 6.0KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00006-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:28 UTC] 5.5KiB STANDARD type_resultat=aretes_par_periode/city=Marrakech/part-00007-be371994-020d-4f20-891e-b86ba9d6d7c1.c000.snappy.parquet
+[2026-12-15 14:33:30 UTC] 2.0KiB STANDARD type_resultat=boucles_balades/city=Marrakech/part-00000-53886b77-53e0-4ccd-9d56-c3f7d8e42ca2.c000.snappy.parquet
+[2026-12-15 14:33:34 UTC] 1.5KiB STANDARD type_resultat=corridors/city=Marrakech/part-00000-525d8869-01d6-49b0-9d41-9854a789e36b.c000.snappy.parquet
+[2026-12-15 14:33:34 UTC] 1.5KiB STANDARD type_resultat=corridors/city=Marrakech/part-00001-525d8869-01d6-49b0-9d41-9854a789e36b.c000.snappy.parquet

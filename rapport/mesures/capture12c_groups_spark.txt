@@ -1,0 +1,2 @@
+
+Error: Consumer group 'pedali-silver' does not exist.
