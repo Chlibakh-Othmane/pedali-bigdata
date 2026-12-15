@@ -37,6 +37,19 @@ hr { border: none; border-top: 1px solid #ccc; margin: 14px 0; }
 figure { margin: 8px 0 12px; text-align: center; page-break-inside: avoid; }
 figure img { max-width: 100%; max-height: 105mm; border: 1px solid #ccd; }
 figcaption { font-size: 8.5pt; color: #555; font-style: italic; margin-top: 3px; }
+/* Rapport détaillé : page de garde, sauts de page, encadrés */
+.saut { page-break-after: always; height: 0; }
+.garde { text-align: center; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+.garde img { width: 92mm; margin: 6mm auto 0; border: none; }
+.garde .projet { font-size: 13pt; color: #2e7d32; letter-spacing: 1px; text-transform: uppercase; margin-top: 14mm; }
+.garde h1 { border: none; font-size: 24pt; line-height: 1.25; margin: 6mm 10mm 0; }
+.garde .sous { font-size: 12.5pt; color: #444; margin: 5mm 18mm 0; }
+.garde .bloc { margin: 0 auto; text-align: left; font-size: 12pt; line-height: 1.9; border-left: 4px solid #2e7d32; padding-left: 8mm; }
+.garde .bas { font-size: 11pt; color: #555; margin-bottom: 6mm; }
+.retenir { background: #eef6ee; border-left: 4px solid #2e7d32; padding: 5px 12px; margin: 8px 0 12px; page-break-inside: avoid; }
+.retenir b.t { color: #2e7d32; }
+.lire { background: #f3f6fa; border-left: 4px solid #0b3d6b; padding: 4px 12px; margin: 4px 0 12px; font-size: 9.5pt; }
+.sommaire li { margin: 2px 0; }
 """
 
 
