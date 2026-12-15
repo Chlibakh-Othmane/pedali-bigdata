@@ -1,0 +1,234 @@
+26/12/12 17:54:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Spark UI de cette application : http://localhost:4040
+Spark 3.5.6 | Kafka kafka:9092 / topic trips | démo console
+26/12/12 17:54:42 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-702d2aa7-e585-4660-b02a-b1c99884295a. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/12 17:54:42 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/12 17:54:43 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/12 17:54:43 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/12 17:54:45 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/12 17:54:45 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-dc17864e-8d8b-4803-8146-bc58cf96f15c. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/12 17:54:45 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/12 17:54:45 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/12 17:54:45 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++------------+----------+--------+------------+-------------------+---------+------+
+|trip_id     |city      |status  |vehicle_type|event_time         |partition|offset|
++------------+----------+--------+------------+-------------------+---------+------+
+|T-9709828783|Casablanca|RESERVED|EBIKE       |2026-12-12 17:54:44|0        |142   |
+|T-9709828784|Casablanca|RESERVED|SCOOTER     |2026-12-12 17:54:44|2        |170   |
++------------+----------+--------+------------+-------------------+---------+------+
+
+26/12/12 17:54:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11319 milliseconds
+26/12/12 17:54:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10245 milliseconds
+[suivi] brut_console       batch   0  lignes=    2  entrée=    0.0/s  traitées=     0.2/s  durée=11288 ms
+[suivi] bronze_trips_raw   batch   0  lignes=  500  entrée=    0.0/s  traitées=    48.8/s  durée=10242 ms
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++------------+----------+--------+------------+-------------------+---------+------+
+|trip_id     |city      |status  |vehicle_type|event_time         |partition|offset|
++------------+----------+--------+------------+-------------------+---------+------+
+|T-9709826366|Tanger    |ENDED   |BIKE        |2026-12-12 17:53:39|0        |143   |
+|T-9709828787|Casablanca|RESERVED|SCOOTER     |2026-12-12 17:54:44|0        |144   |
+|T-9709814066|Tanger    |ENDED   |SCOOTER     |2026-12-12 17:54:44|0        |145   |
+|T-9709826957|Tanger    |ENDED   |SCOOTER     |2026-12-12 17:54:44|0        |146   |
+|T-9709827636|Rabat     |UNLOCKED|SCOOTER     |2026-12-12 17:54:44|0        |147   |
+|T-9709818259|Tanger    |ENDED   |EBIKE       |2026-12-12 17:54:45|0        |148   |
+|T-9709826489|Rabat     |UNLOCKED|BIKE        |2026-12-12 17:54:45|0        |149   |
+|T-9709828792|Casablanca|RESERVED|EBIKE       |2026-12-12 17:54:45|0        |150   |
++------------+----------+--------+------------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+--------+-----+
+|city      |status  |count|
++----------+--------+-----+
+|Casablanca|UNLOCKED|1    |
++----------+--------+-----+
+
+26/12/12 17:54:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12431 milliseconds
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |3    |
+|Casablanca|ENDED         |29   |
+|Casablanca|FAULT_REPORTED|1    |
+|Casablanca|RESERVED      |35   |
+|Casablanca|UNLOCKED      |19   |
+|Marrakech |CANCELLED     |1    |
+|Marrakech |ENDED         |13   |
+|Marrakech |RESERVED      |17   |
+|Marrakech |UNLOCKED      |21   |
+|Rabat     |CANCELLED     |1    |
+|Rabat     |ENDED         |10   |
+|Rabat     |FAULT_REPORTED|1    |
+|Rabat     |RESERVED      |21   |
+|Rabat     |UNLOCKED      |18   |
+|Tanger    |CANCELLED     |1    |
+|Tanger    |ENDED         |16   |
+|Tanger    |RESERVED      |11   |
+|Tanger    |UNLOCKED      |9    |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++------------+----------+--------------+------------+-------------------+---------+------+
+|trip_id     |city      |status        |vehicle_type|event_time         |partition|offset|
++------------+----------+--------------+------------+-------------------+---------+------+
+|T-9709826166|Marrakech |UNLOCKED      |EBIKE       |2026-12-12 17:54:54|0        |198   |
+|T-9709824494|Tanger    |ENDED         |EBIKE       |2026-12-12 17:54:54|0        |199   |
+|T-9709828848|Casablanca|RESERVED      |SCOOTER     |2026-12-12 17:54:54|0        |200   |
+|T-9709828849|Casablanca|RESERVED      |EBIKE       |2026-12-12 17:54:54|0        |201   |
+|T-9709819089|Casablanca|ENDED         |EBIKE       |2026-12-12 17:54:54|0        |202   |
+|T-9709826732|Casablanca|FAULT_REPORTED|EBIKE       |2026-12-12 17:54:54|0        |203   |
+|T-9709826241|Rabat     |UNLOCKED      |BIKE        |2026-12-12 17:54:55|0        |204   |
+|T-9709828852|Rabat     |RESERVED      |BIKE        |2026-12-12 17:54:55|0        |205   |
++------------+----------+--------------+------------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |4    |
+|Casablanca|ENDED         |34   |
+|Casablanca|FAULT_REPORTED|1    |
+|Casablanca|RESERVED      |42   |
+|Casablanca|UNLOCKED      |23   |
+|Marrakech |CANCELLED     |1    |
+|Marrakech |ENDED         |15   |
+|Marrakech |RESERVED      |22   |
+|Marrakech |UNLOCKED      |23   |
+|Rabat     |CANCELLED     |1    |
+|Rabat     |ENDED         |12   |
+|Rabat     |FAULT_REPORTED|1    |
+|Rabat     |RESERVED      |24   |
+|Rabat     |UNLOCKED      |18   |
+|Tanger    |CANCELLED     |1    |
+|Tanger    |ENDED         |18   |
+|Tanger    |FAULT_REPORTED|1    |
+|Tanger    |RESERVED      |12   |
+|Tanger    |UNLOCKED      |15   |
++----------+--------------+-----+
+
+[suivi] brut_console       batch   2  lignes=  106  entrée=   19.1/s  traitées=   117.5/s  durée=901 ms
+[suivi] bronze_trips_raw   batch   2  lignes=   79  entrée=   19.1/s  traitées=    54.1/s  durée=1460 ms
+[suivi] comptage_complete  batch   2  lignes=   41  entrée=   17.3/s  traitées=    24.1/s  durée=1704 ms
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++------------+----------+--------+------------+-------------------+---------+------+
+|trip_id     |city      |status  |vehicle_type|event_time         |partition|offset|
++------------+----------+--------+------------+-------------------+---------+------+
+|T-9709828889|Marrakech |RESERVED|EBIKE       |2026-12-12 17:55:00|0        |237   |
+|T-9709828890|Marrakech |RESERVED|EBIKE       |2026-12-12 17:55:00|0        |238   |
+|T-9709825927|Tanger    |ENDED   |SCOOTER     |2026-12-12 17:55:00|0        |239   |
+|T-9709828108|Casablanca|RESERVED|SCOOTER     |2026-12-12 17:53:04|0        |240   |
+|T-9709826926|Tanger    |UNLOCKED|SCOOTER     |2026-12-12 17:55:00|0        |241   |
+|T-9709827615|Tanger    |UNLOCKED|EBIKE       |2026-12-12 17:55:00|0        |242   |
+|T-9709826261|Rabat     |UNLOCKED|BIKE        |2026-12-12 17:55:00|0        |243   |
+|T-9709811110|Rabat     |ENDED   |BIKE        |2026-12-12 17:55:01|0        |244   |
++------------+----------+--------+------------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |8    |
+|Casablanca|ENDED         |61   |
+|Casablanca|FAULT_REPORTED|1    |
+|Casablanca|RESERVED      |69   |
+|Casablanca|UNLOCKED      |49   |
+|Marrakech |CANCELLED     |1    |
+|Marrakech |ENDED         |20   |
+|Marrakech |RESERVED      |30   |
+|Marrakech |UNLOCKED      |34   |
+|Rabat     |CANCELLED     |1    |
+|Rabat     |ENDED         |20   |
+|Rabat     |FAULT_REPORTED|1    |
+|Rabat     |RESERVED      |34   |
+|Rabat     |UNLOCKED      |32   |
+|Tanger    |CANCELLED     |2    |
+|Tanger    |ENDED         |25   |
+|Tanger    |FAULT_REPORTED|1    |
+|Tanger    |RESERVED      |22   |
+|Tanger    |UNLOCKED      |21   |
++----------+--------------+-----+
+
+[suivi] brut_console       batch   3  lignes=  179  entrée=   17.9/s  traitées=   329.0/s  durée=544 ms
+[suivi] bronze_trips_raw   batch   3  lignes=  179  entrée=   17.9/s  traitées=   191.6/s  durée=934 ms
+[suivi] comptage_complete  batch   3  lignes=  164  entrée=   17.5/s  traitées=    93.3/s  durée=1757 ms
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++------------+----------+---------+------------+-------------------+---------+------+
+|trip_id     |city      |status   |vehicle_type|event_time         |partition|offset|
++------------+----------+---------+------------+-------------------+---------+------+
+|T-9709828375|Rabat     |CANCELLED|EBIKE       |2026-12-12 17:55:10|0        |300   |
+|T-9709824431|Tanger    |ENDED    |BIKE        |2026-12-12 17:55:10|0        |301   |
+|T-9709828950|Marrakech |RESERVED |BIKE        |2026-12-12 17:55:11|0        |302   |
+|T-9709820311|Casablanca|ENDED    |BIKE        |2026-12-12 17:55:11|0        |303   |
+|T-9709828953|Casablanca|RESERVED |EBIKE       |2026-12-12 17:55:11|0        |304   |
+|T-9709828954|Rabat     |RESERVED |SCOOTER     |2026-12-12 17:55:11|0        |305   |
+|T-9709821885|Marrakech |ENDED    |BIKE        |2026-12-12 17:55:11|0        |306   |
+|T-9709819170|Casablanca|ENDED    |SCOOTER     |2026-12-12 17:55:11|0        |307   |
++------------+----------+---------+------------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |8    |
+|Casablanca|ENDED         |81   |
+|Casablanca|FAULT_REPORTED|1    |
+|Casablanca|RESERVED      |88   |
+|Casablanca|UNLOCKED      |77   |
+|Marrakech |CANCELLED     |2    |
+|Marrakech |ENDED         |31   |
+|Marrakech |FAULT_REPORTED|1    |
+|Marrakech |RESERVED      |41   |
+|Marrakech |UNLOCKED      |51   |
+|Rabat     |CANCELLED     |2    |
+|Rabat     |ENDED         |37   |
+|Rabat     |FAULT_REPORTED|2    |
+|Rabat     |RESERVED      |50   |
+|Rabat     |UNLOCKED      |44   |
+|Tanger    |CANCELLED     |3    |
+|Tanger    |ENDED         |36   |
+|Tanger    |FAULT_REPORTED|1    |
+|Tanger    |RESERVED      |31   |
+|Tanger    |UNLOCKED      |27   |
++----------+--------------+-----+
+
+[suivi] brut_console       batch   4  lignes=  182  entrée=   18.2/s  traitées=   303.8/s  durée=599 ms
+[suivi] bronze_trips_raw   batch   4  lignes=  182  entrée=   18.2/s  traitées=   186.7/s  durée=975 ms
+[suivi] comptage_complete  batch   4  lignes=  182  entrée=   18.2/s  traitées=    99.2/s  durée=1835 ms
+
+Lignes JSON dans lake/bronze/trips_raw/ : 1113
++---------+--------+----------+----------+
+|partition|messages|offset_min|offset_max|
++---------+--------+----------+----------+
+|        0|     353|         0|       352|
+|        1|     367|         0|       366|
+|        2|     393|         0|       392|
++---------+--------+----------+----------+
+
+Mesures enregistrées dans /home/jovyan/work/rapport/mesures/partie4_console.json

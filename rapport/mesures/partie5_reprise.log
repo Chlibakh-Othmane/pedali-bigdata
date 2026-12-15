@@ -1,0 +1,556 @@
+26/12/15 12:02:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 12:02:24 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Spark UI de cette application : http://localhost:4040
+Spark 3.5.6 | stations : 400
+
+=== RUN 1 : démarrage du pipeline ===
+26/12/15 12:02:29 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 12:02:30 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:02:30 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 12:02:30 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, group.id, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:02:30 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:02:31 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:02:37 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:02:39 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[suivi] silver_trips_clean batch  36  lignes= 1534  entrée=    0.0/s  traitées=   110.0/s  durée=13945 ms
+26/12/15 12:02:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 18743 milliseconds
+26/12/15 12:02:56 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:03:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 30403 milliseconds
+26/12/15 12:03:01 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:03:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 31926 milliseconds
+26/12/15 12:03:03 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+[suivi] silver_trips_clean batch  38  lignes=  315  entrée=   21.0/s  traitées=   144.5/s  durée=2180 ms
+[suivi] gold_kpi_city_10min batch  33  lignes=  307  entrée=    0.0/s  traitées=    10.1/s  durée=30401 ms
+[suivi] gold_kpi_city_sliding batch  33  lignes=  307  entrée=    0.0/s  traitées=     9.6/s  durée=31923 ms
+[suivi] gold_user_sessions batch  35  lignes= 2038  entrée=  108.7/s  traitées=   307.4/s  durée=6629 ms
+[suivi] silver_trips_clean batch  39  lignes=  288  entrée=   19.2/s  traitées=   167.5/s  durée=1719 ms
+[suivi] gold_kpi_city_10min batch  35  lignes=  261  entrée=   19.0/s  traitées=    36.3/s  durée=7190 ms
+[suivi] gold_kpi_city_sliding batch  35  lignes=  223  entrée=   18.9/s  traitées=    31.6/s  durée=7046 ms
+[suivi] gold_user_sessions batch  37  lignes=  226  entrée=   18.8/s  traitées=    48.4/s  durée=4665 ms
+[suivi] silver_trips_clean batch  40  lignes=  326  entrée=   21.7/s  traitées=   256.7/s  durée=1270 ms
+[suivi] gold_kpi_city_10min batch  36  lignes=  326  entrée=   21.7/s  traitées=    47.4/s  durée=6882 ms
+[suivi] gold_kpi_city_sliding batch  36  lignes=  326  entrée=   21.7/s  traitées=    46.0/s  durée=7091 ms
+[suivi] gold_user_sessions batch  38  lignes=  326  entrée=   21.7/s  traitées=    74.7/s  durée=4367 ms
+[suivi] silver_trips_clean batch  41  lignes=  316  entrée=   21.1/s  traitées=   196.6/s  durée=1607 ms
+[suivi] gold_kpi_city_10min batch  37  lignes=  316  entrée=   21.1/s  traitées=    49.7/s  durée=6352 ms
+[suivi] gold_kpi_city_sliding batch  37  lignes=  316  entrée=   21.1/s  traitées=    54.6/s  durée=5792 ms
+[suivi] gold_user_sessions batch  39  lignes=  316  entrée=   21.1/s  traitées=    77.3/s  durée=4088 ms
+[suivi] silver_trips_clean batch  42  lignes=  311  entrée=   20.7/s  traitées=   243.2/s  durée=1279 ms
+[suivi] gold_kpi_city_10min batch  38  lignes=  311  entrée=   20.7/s  traitées=    46.5/s  durée=6690 ms
+[suivi] gold_kpi_city_sliding batch  38  lignes=  311  entrée=   20.7/s  traitées=    50.2/s  durée=6194 ms
+[suivi] gold_user_sessions batch  40  lignes=  311  entrée=   20.7/s  traitées=    48.7/s  durée=6388 ms
+[suivi] silver_trips_clean batch  43  lignes=  297  entrée=   19.8/s  traitées=   262.1/s  durée=1133 ms
+[suivi] gold_kpi_city_10min batch  39  lignes=  297  entrée=   19.8/s  traitées=    51.9/s  durée=5720 ms
+[suivi] gold_kpi_city_sliding batch  39  lignes=  297  entrée=   19.8/s  traitées=    50.3/s  durée=5899 ms
+[suivi] gold_user_sessions batch  41  lignes=  297  entrée=   19.8/s  traitées=    70.6/s  durée=4206 ms
+[suivi] silver_trips_clean batch  44  lignes=  306  entrée=   20.4/s  traitées=   304.8/s  durée=1004 ms
+[suivi] gold_kpi_city_10min batch  40  lignes=  306  entrée=   20.4/s  traitées=    59.2/s  durée=5167 ms
+[suivi] gold_kpi_city_sliding batch  40  lignes=  306  entrée=   20.4/s  traitées=    42.7/s  durée=7158 ms
+[suivi] gold_user_sessions batch  42  lignes=  306  entrée=   20.4/s  traitées=    92.7/s  durée=3300 ms
+[suivi] silver_trips_clean batch  45  lignes=  304  entrée=   20.3/s  traitées=   248.0/s  durée=1226 ms
+[suivi] gold_kpi_city_10min batch  41  lignes=  304  entrée=   20.3/s  traitées=    42.7/s  durée=7117 ms
+[suivi] gold_kpi_city_sliding batch  41  lignes=  304  entrée=   20.3/s  traitées=    52.7/s  durée=5771 ms
+[suivi] gold_user_sessions batch  43  lignes=  304  entrée=   20.3/s  traitées=    68.9/s  durée=4409 ms
+[suivi] silver_trips_clean batch  46  lignes=  287  entrée=   19.1/s  traitées=   245.1/s  durée=1171 ms
+[suivi] gold_kpi_city_10min batch  42  lignes=  287  entrée=   19.1/s  traitées=    52.3/s  durée=5491 ms
+[suivi] gold_kpi_city_sliding batch  42  lignes=  287  entrée=   19.1/s  traitées=    50.8/s  durée=5650 ms
+[suivi] gold_user_sessions batch  44  lignes=  287  entrée=   19.1/s  traitées=    65.0/s  durée=4412 ms
+[suivi] silver_trips_clean batch  47  lignes=  298  entrée=   19.9/s  traitées=   218.8/s  durée=1362 ms
+[suivi] gold_kpi_city_10min batch  43  lignes=  298  entrée=   19.9/s  traitées=    51.0/s  durée=5842 ms
+[suivi] gold_kpi_city_sliding batch  43  lignes=  298  entrée=   19.9/s  traitées=    52.6/s  durée=5665 ms
+[suivi] gold_user_sessions batch  45  lignes=  298  entrée=   19.9/s  traitées=    78.3/s  durée=3804 ms
+[suivi] silver_trips_clean batch  48  lignes=  283  entrée=   18.9/s  traitées=   274.5/s  durée=1031 ms
+[suivi] gold_kpi_city_10min batch  44  lignes=  283  entrée=   18.9/s  traitées=    44.3/s  durée=6395 ms
+[suivi] gold_kpi_city_sliding batch  44  lignes=  283  entrée=   18.9/s  traitées=    45.5/s  durée=6213 ms
+[suivi] gold_user_sessions batch  46  lignes=  283  entrée=   18.9/s  traitées=    75.9/s  durée=3729 ms
+[suivi] silver_trips_clean batch  49  lignes=  281  entrée=   18.7/s  traitées=   221.4/s  durée=1269 ms
+[suivi] gold_kpi_city_10min batch  45  lignes=  281  entrée=   18.7/s  traitées=    50.4/s  durée=5573 ms
+[suivi] gold_kpi_city_sliding batch  45  lignes=  281  entrée=   18.7/s  traitées=    49.1/s  durée=5728 ms
+[suivi] gold_user_sessions batch  47  lignes=  281  entrée=   18.7/s  traitées=    74.7/s  durée=3762 ms
+[suivi] silver_trips_clean batch  50  lignes=  320  entrée=   21.3/s  traitées=   271.4/s  durée=1179 ms
+[suivi] gold_kpi_city_10min batch  46  lignes=  320  entrée=   21.3/s  traitées=    61.9/s  durée=5166 ms
+[suivi] gold_kpi_city_sliding batch  46  lignes=  320  entrée=   21.3/s  traitées=    60.4/s  durée=5300 ms
+[suivi] gold_user_sessions batch  48  lignes=  320  entrée=   21.3/s  traitées=    90.3/s  durée=3543 ms
+[suivi] silver_trips_clean batch  51  lignes=  287  entrée=   19.1/s  traitées=   279.5/s  durée=1027 ms
+[suivi] gold_kpi_city_10min batch  47  lignes=  287  entrée=   19.1/s  traitées=    57.8/s  durée=4969 ms
+[suivi] gold_kpi_city_sliding batch  47  lignes=  287  entrée=   19.1/s  traitées=    61.8/s  durée=4647 ms
+[suivi] gold_user_sessions batch  49  lignes=  287  entrée=   19.1/s  traitées=    89.0/s  durée=3225 ms
+[suivi] silver_trips_clean batch  52  lignes=  274  entrée=   18.3/s  traitées=   195.6/s  durée=1401 ms
+[suivi] gold_kpi_city_10min batch  48  lignes=  274  entrée=   18.3/s  traitées=    45.2/s  durée=6058 ms
+[suivi] gold_kpi_city_sliding batch  48  lignes=  274  entrée=   18.3/s  traitées=    45.9/s  durée=5971 ms
+[suivi] gold_user_sessions batch  50  lignes=  274  entrée=   18.3/s  traitées=    41.5/s  durée=6604 ms
+[suivi] silver_trips_clean batch  53  lignes=  301  entrée=   20.1/s  traitées=   252.1/s  durée=1194 ms
+[suivi] gold_kpi_city_10min batch  49  lignes=  301  entrée=   20.1/s  traitées=    54.1/s  durée=5565 ms
+[suivi] gold_kpi_city_sliding batch  49  lignes=  301  entrée=   20.1/s  traitées=    55.3/s  durée=5447 ms
+[suivi] gold_user_sessions batch  51  lignes=  301  entrée=   20.1/s  traitées=    82.0/s  durée=3670 ms
+[suivi] silver_trips_clean batch  54  lignes=  276  entrée=   18.4/s  traitées=   246.4/s  durée=1119 ms
+[suivi] gold_kpi_city_10min batch  50  lignes=  276  entrée=   18.4/s  traitées=    51.7/s  durée=5342 ms
+[suivi] gold_kpi_city_sliding batch  50  lignes=  276  entrée=   18.4/s  traitées=    41.3/s  durée=6677 ms
+[suivi] gold_user_sessions batch  52  lignes=  276  entrée=   18.4/s  traitées=    66.8/s  durée=4133 ms
+[suivi] silver_trips_clean batch  55  lignes=  323  entrée=   21.5/s  traitées=   434.1/s  durée=744 ms
+[suivi] gold_kpi_city_10min batch  51  lignes=  323  entrée=   21.5/s  traitées=    51.6/s  durée=6257 ms
+[suivi] gold_kpi_city_sliding batch  51  lignes=  323  entrée=   21.5/s  traitées=    64.6/s  durée=4997 ms
+[suivi] gold_user_sessions batch  53  lignes=  323  entrée=   21.5/s  traitées=    78.0/s  durée=4143 ms
+[suivi] silver_trips_clean batch  56  lignes=  329  entrée=   21.9/s  traitées=   339.2/s  durée=970 ms
+[suivi] gold_kpi_city_10min batch  52  lignes=  329  entrée=   21.9/s  traitées=    64.9/s  durée=5066 ms
+[suivi] gold_kpi_city_sliding batch  52  lignes=  329  entrée=   21.9/s  traitées=    63.0/s  durée=5225 ms
+[suivi] gold_user_sessions batch  54  lignes=  329  entrée=   21.9/s  traitées=    85.1/s  durée=3867 ms
+[suivi] silver_trips_clean batch  57  lignes=  304  entrée=   20.3/s  traitées=   385.3/s  durée=789 ms
+[suivi] gold_kpi_city_10min batch  53  lignes=  304  entrée=   20.3/s  traitées=    60.2/s  durée=5046 ms
+[suivi] gold_kpi_city_sliding batch  53  lignes=  304  entrée=   20.3/s  traitées=    62.3/s  durée=4877 ms
+[suivi] gold_user_sessions batch  55  lignes=  304  entrée=   20.3/s  traitées=    74.3/s  durée=4092 ms
+[suivi] silver_trips_clean batch  58  lignes=  322  entrée=   21.5/s  traitées=   314.5/s  durée=1024 ms
+[suivi] gold_kpi_city_10min batch  54  lignes=  322  entrée=   21.5/s  traitées=    61.7/s  durée=5215 ms
+[suivi] gold_kpi_city_sliding batch  54  lignes=  322  entrée=   21.5/s  traitées=    60.9/s  durée=5291 ms
+[suivi] gold_user_sessions batch  56  lignes=  322  entrée=   21.5/s  traitées=    77.7/s  durée=4146 ms
+[suivi] silver_trips_clean batch  59  lignes=  287  entrée=   19.1/s  traitées=   231.6/s  durée=1238 ms
+[suivi] gold_kpi_city_10min batch  55  lignes=  287  entrée=   19.1/s  traitées=    59.0/s  durée=4868 ms
+[suivi] gold_kpi_city_sliding batch  55  lignes=  287  entrée=   19.1/s  traitées=    58.3/s  durée=4926 ms
+[suivi] gold_user_sessions batch  57  lignes=  287  entrée=   19.1/s  traitées=    75.7/s  durée=3790 ms
+[suivi] silver_trips_clean batch  60  lignes=  305  entrée=   20.3/s  traitées=   369.7/s  durée=825 ms
+[suivi] gold_kpi_city_10min batch  56  lignes=  305  entrée=   20.3/s  traitées=    69.9/s  durée=4365 ms
+[suivi] gold_kpi_city_sliding batch  56  lignes=  305  entrée=   20.3/s  traitées=    63.6/s  durée=4799 ms
+[suivi] gold_user_sessions batch  58  lignes=  305  entrée=   20.3/s  traitées=    84.0/s  durée=3633 ms
+[suivi] silver_trips_clean batch  61  lignes=  293  entrée=   19.5/s  traitées=   344.7/s  durée=849 ms
+[suivi] gold_kpi_city_10min batch  57  lignes=  293  entrée=   19.5/s  traitées=    60.0/s  durée=4881 ms
+[suivi] gold_kpi_city_sliding batch  57  lignes=  293  entrée=   19.5/s  traitées=    59.0/s  durée=4964 ms
+[suivi] gold_user_sessions batch  59  lignes=  293  entrée=   19.5/s  traitées=    74.3/s  durée=3940 ms
+[suivi] silver_trips_clean batch  62  lignes=  292  entrée=   19.5/s  traitées=   207.1/s  durée=1410 ms
+[suivi] gold_kpi_city_10min batch  58  lignes=  292  entrée=   19.5/s  traitées=    55.7/s  durée=5240 ms
+[suivi] gold_kpi_city_sliding batch  58  lignes=  292  entrée=   19.5/s  traitées=    54.7/s  durée=5338 ms
+[suivi] gold_user_sessions batch  60  lignes=  292  entrée=   19.5/s  traitées=    48.8/s  durée=5981 ms
+[suivi] silver_trips_clean batch  63  lignes=  274  entrée=   18.3/s  traitées=   387.0/s  durée=708 ms
+[suivi] gold_kpi_city_10min batch  59  lignes=  274  entrée=   18.3/s  traitées=    67.7/s  durée=4045 ms
+[suivi] gold_kpi_city_sliding batch  59  lignes=  274  entrée=   18.3/s  traitées=    60.8/s  durée=4504 ms
+[suivi] gold_user_sessions batch  61  lignes=  274  entrée=   18.3/s  traitées=    82.4/s  durée=3326 ms
+[suivi] silver_trips_clean batch  64  lignes=  300  entrée=   20.0/s  traitées=   336.7/s  durée=891 ms
+[suivi] gold_kpi_city_10min batch  60  lignes=  300  entrée=   20.0/s  traitées=    62.8/s  durée=4776 ms
+[suivi] gold_kpi_city_sliding batch  60  lignes=  300  entrée=   20.0/s  traitées=    50.2/s  durée=5981 ms
+[suivi] gold_user_sessions batch  62  lignes=  300  entrée=   20.0/s  traitées=    91.5/s  durée=3280 ms
+
+=== ARRÊT === Silver : {'lignes': 19541, 'cles_distinctes': 19541} | offsets Kafka à l'arrêt : {'0': 814340, '1': 810867, '2': 816859}
+Le producteur continue pendant 120 s...
+Offsets Kafka au redémarrage : {'0': 815150, '1': 811666, '2': 817636}
+
+=== RUN 2 : redémarrage depuis les checkpoints ===
+26/12/15 12:11:43 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 12:11:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:11:43 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 12:11:43 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, group.id, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:11:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:11:44 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:11:44 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:11:44 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 12:11:44 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 12:11:44 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+[suivi] silver_trips_clean batch  66  lignes=   19  entrée=   16.3/s  traitées=    19.5/s  durée=975 ms
+[suivi] gold_kpi_city_10min batch  62  lignes=  167  entrée=   21.7/s  traitées=    46.0/s  durée=3633 ms
+[suivi] gold_kpi_city_sliding batch  62  lignes=  154  entrée=   22.4/s  traitées=    36.9/s  durée=4169 ms
+[suivi] gold_user_sessions batch  64  lignes=   96  entrée=   23.2/s  traitées=    31.5/s  durée=3051 ms
+[suivi] silver_trips_clean batch  67  lignes=  320  entrée=   21.3/s  traitées=   297.7/s  durée=1075 ms
+[suivi] gold_kpi_city_10min batch  63  lignes=  170  entrée=   20.4/s  traitées=    32.3/s  durée=5267 ms
+[suivi] gold_kpi_city_sliding batch  63  lignes=  182  entrée=   20.3/s  traitées=    35.2/s  durée=5171 ms
+[suivi] gold_user_sessions batch  65  lignes=  238  entrée=   20.6/s  traitées=    64.0/s  durée=3719 ms
+[suivi] silver_trips_clean batch  68  lignes=  266  entrée=   17.7/s  traitées=   370.5/s  durée=718 ms
+[suivi] gold_kpi_city_10min batch  64  lignes=  266  entrée=   17.7/s  traitées=    56.6/s  durée=4701 ms
+[suivi] gold_kpi_city_sliding batch  64  lignes=  266  entrée=   17.7/s  traitées=    55.9/s  durée=4758 ms
+[suivi] gold_user_sessions batch  66  lignes=  266  entrée=   17.7/s  traitées=    87.9/s  durée=3027 ms
+[suivi] silver_trips_clean batch  69  lignes=  319  entrée=   21.3/s  traitées=   373.5/s  durée=854 ms
+[suivi] gold_kpi_city_10min batch  65  lignes=  319  entrée=   21.3/s  traitées=    71.0/s  durée=4493 ms
+[suivi] gold_kpi_city_sliding batch  65  lignes=  319  entrée=   21.3/s  traitées=    71.5/s  durée=4460 ms
+[suivi] gold_user_sessions batch  67  lignes=  319  entrée=   21.3/s  traitées=    82.6/s  durée=3862 ms
+[suivi] silver_trips_clean batch  70  lignes=  308  entrée=   20.5/s  traitées=   278.7/s  durée=1105 ms
+[suivi] gold_kpi_city_10min batch  66  lignes=  308  entrée=   20.5/s  traitées=    60.9/s  durée=5057 ms
+[suivi] gold_kpi_city_sliding batch  66  lignes=  308  entrée=   20.5/s  traitées=    61.6/s  durée=4998 ms
+[suivi] gold_user_sessions batch  68  lignes=  308  entrée=   20.5/s  traitées=    89.4/s  durée=3446 ms
+[suivi] silver_trips_clean batch  71  lignes=  286  entrée=   19.1/s  traitées=   312.6/s  durée=915 ms
+[suivi] gold_kpi_city_10min batch  67  lignes=  286  entrée=   19.1/s  traitées=    56.8/s  durée=5036 ms
+[suivi] gold_kpi_city_sliding batch  67  lignes=  286  entrée=   19.1/s  traitées=    57.9/s  durée=4936 ms
+[suivi] gold_user_sessions batch  69  lignes=  286  entrée=   19.1/s  traitées=    80.0/s  durée=3573 ms
+[suivi] silver_trips_clean batch  72  lignes=  294  entrée=   19.6/s  traitées=   346.3/s  durée=849 ms
+[suivi] gold_kpi_city_10min batch  68  lignes=  294  entrée=   19.6/s  traitées=    55.5/s  durée=5295 ms
+[suivi] gold_kpi_city_sliding batch  68  lignes=  294  entrée=   19.6/s  traitées=    51.1/s  durée=5758 ms
+[suivi] gold_user_sessions batch  70  lignes=  294  entrée=   19.6/s  traitées=    49.3/s  durée=5960 ms
+[suivi] silver_trips_clean batch  73  lignes=  295  entrée=   19.7/s  traitées=   312.5/s  durée=944 ms
+[suivi] gold_kpi_city_10min batch  69  lignes=  295  entrée=   19.7/s  traitées=    56.3/s  durée=5244 ms
+[suivi] gold_kpi_city_sliding batch  69  lignes=  295  entrée=   19.7/s  traitées=    57.3/s  durée=5145 ms
+[suivi] gold_user_sessions batch  71  lignes=  295  entrée=   19.7/s  traitées=    83.6/s  durée=3530 ms
+[suivi] silver_trips_clean batch  74  lignes=  300  entrée=   20.0/s  traitées=   377.8/s  durée=794 ms
+[suivi] gold_kpi_city_10min batch  70  lignes=  300  entrée=   20.0/s  traitées=    62.4/s  durée=4807 ms
+[suivi] gold_kpi_city_sliding batch  70  lignes=  300  entrée=   20.0/s  traitées=    49.5/s  durée=6062 ms
+[suivi] gold_user_sessions batch  72  lignes=  300  entrée=   20.0/s  traitées=    80.5/s  durée=3727 ms
+[suivi] silver_trips_clean batch  75  lignes=  285  entrée=   19.0/s  traitées=   311.8/s  durée=914 ms
+[suivi] gold_kpi_city_10min batch  71  lignes=  285  entrée=   19.0/s  traitées=    46.4/s  durée=6142 ms
+[suivi] gold_kpi_city_sliding batch  71  lignes=  285  entrée=   19.0/s  traitées=    60.5/s  durée=4712 ms
+[suivi] gold_user_sessions batch  73  lignes=  285  entrée=   19.0/s  traitées=    84.8/s  durée=3361 ms
+[suivi] silver_trips_clean batch  76  lignes=  289  entrée=   19.3/s  traitées=   314.5/s  durée=919 ms
+[suivi] gold_kpi_city_10min batch  72  lignes=  289  entrée=   19.3/s  traitées=    66.8/s  durée=4328 ms
+[suivi] gold_kpi_city_sliding batch  72  lignes=  289  entrée=   19.3/s  traitées=    66.3/s  durée=4358 ms
+[suivi] gold_user_sessions batch  74  lignes=  289  entrée=   19.3/s  traitées=    79.2/s  durée=3647 ms
+[suivi] silver_trips_clean batch  77  lignes=  287  entrée=   19.1/s  traitées=   370.3/s  durée=775 ms
+[suivi] gold_kpi_city_10min batch  73  lignes=  287  entrée=   19.1/s  traitées=    60.1/s  durée=4772 ms
+[suivi] gold_kpi_city_sliding batch  73  lignes=  287  entrée=   19.1/s  traitées=    60.5/s  durée=4740 ms
+[suivi] gold_user_sessions batch  75  lignes=  287  entrée=   19.1/s  traitées=    69.0/s  durée=4161 ms
+[suivi] silver_trips_clean batch  78  lignes=  317  entrée=   21.1/s  traitées=   454.2/s  durée=698 ms
+[suivi] gold_kpi_city_10min batch  74  lignes=  317  entrée=   21.1/s  traitées=    65.0/s  durée=4877 ms
+[suivi] gold_kpi_city_sliding batch  74  lignes=  317  entrée=   21.1/s  traitées=    65.9/s  durée=4809 ms
+[suivi] gold_user_sessions batch  76  lignes=  317  entrée=   21.1/s  traitées=   101.4/s  durée=3127 ms
+[suivi] silver_trips_clean batch  79  lignes=  288  entrée=   19.2/s  traitées=   257.4/s  durée=1119 ms
+[suivi] gold_kpi_city_10min batch  75  lignes=  288  entrée=   19.2/s  traitées=    61.1/s  durée=4717 ms
+[suivi] gold_kpi_city_sliding batch  75  lignes=  288  entrée=   19.2/s  traitées=    60.6/s  durée=4753 ms
+[suivi] gold_user_sessions batch  77  lignes=  288  entrée=   19.2/s  traitées=    69.1/s  durée=4168 ms
+[suivi] silver_trips_clean batch  80  lignes=  306  entrée=   20.4/s  traitées=   372.3/s  durée=822 ms
+[suivi] gold_kpi_city_10min batch  76  lignes=  306  entrée=   20.4/s  traitées=    68.3/s  durée=4483 ms
+[suivi] gold_kpi_city_sliding batch  76  lignes=  306  entrée=   20.4/s  traitées=    67.2/s  durée=4555 ms
+[suivi] gold_user_sessions batch  78  lignes=  306  entrée=   20.4/s  traitées=    88.0/s  durée=3477 ms
+[suivi] silver_trips_clean batch  81  lignes=  311  entrée=   20.7/s  traitées=   277.2/s  durée=1122 ms
+[suivi] gold_kpi_city_10min batch  77  lignes=  311  entrée=   20.7/s  traitées=    59.0/s  durée=5271 ms
+[suivi] gold_kpi_city_sliding batch  77  lignes=  311  entrée=   20.7/s  traitées=    55.7/s  durée=5580 ms
+[suivi] gold_user_sessions batch  79  lignes=  311  entrée=   20.7/s  traitées=    70.5/s  durée=4414 ms
+[suivi] silver_trips_clean batch  82  lignes=  290  entrée=   19.3/s  traitées=   410.8/s  durée=706 ms
+[suivi] gold_kpi_city_10min batch  78  lignes=  290  entrée=   19.3/s  traitées=    51.1/s  durée=5675 ms
+[suivi] gold_kpi_city_sliding batch  78  lignes=  290  entrée=   19.3/s  traitées=    50.9/s  durée=5699 ms
+[suivi] gold_user_sessions batch  80  lignes=  290  entrée=   19.3/s  traitées=    54.0/s  durée=5374 ms
+[suivi] silver_trips_clean batch  83  lignes=  286  entrée=   19.1/s  traitées=   198.9/s  durée=1438 ms
+[suivi] gold_kpi_city_10min batch  79  lignes=  286  entrée=   19.1/s  traitées=    56.7/s  durée=5045 ms
+[suivi] gold_kpi_city_sliding batch  79  lignes=  286  entrée=   19.1/s  traitées=    53.1/s  durée=5383 ms
+[suivi] gold_user_sessions batch  81  lignes=  286  entrée=   19.1/s  traitées=    65.5/s  durée=4369 ms
+[suivi] silver_trips_clean batch  84  lignes=  300  entrée=   20.0/s  traitées=   263.9/s  durée=1137 ms
+[suivi] gold_kpi_city_10min batch  80  lignes=  300  entrée=   20.0/s  traitées=    58.3/s  durée=5145 ms
+[suivi] gold_kpi_city_sliding batch  80  lignes=  300  entrée=   20.0/s  traitées=    46.6/s  durée=6435 ms
+[suivi] gold_user_sessions batch  82  lignes=  300  entrée=   20.0/s  traitées=    87.7/s  durée=3422 ms
+26/12/15 12:16:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 23225 milliseconds
+[suivi] silver_trips_clean batch  86  lignes=  416  entrée=   20.0/s  traitées=   237.3/s  durée=1753 ms
+[suivi] gold_kpi_city_10min batch  81  lignes=  324  entrée=   21.6/s  traitées=    14.0/s  durée=23224 ms
+[suivi] gold_kpi_city_sliding batch  81  lignes=  324  entrée=   21.6/s  traitées=    42.3/s  durée=7652 ms
+[suivi] gold_user_sessions batch  83  lignes=  324  entrée=   21.6/s  traitées=    64.4/s  durée=5029 ms
+[suivi] silver_trips_clean batch  87  lignes=  190  entrée=   20.8/s  traitées=   160.7/s  durée=1181 ms
+[suivi] gold_kpi_city_10min batch  82  lignes=  456  entrée=   19.6/s  traitées=    46.7/s  durée=9771 ms
+[suivi] gold_kpi_city_sliding batch  83  lignes=  209  entrée=   20.8/s  traitées=    28.3/s  durée=7374 ms
+[suivi] gold_user_sessions batch  85  lignes=  205  entrée=   20.8/s  traitées=    36.9/s  durée=5552 ms
+[suivi] silver_trips_clean batch  88  lignes=  308  entrée=   20.5/s  traitées=   198.6/s  durée=1551 ms
+[suivi] gold_kpi_city_10min batch  83  lignes=  219  entrée=   22.4/s  traitées=    28.7/s  durée=7640 ms
+[suivi] gold_user_sessions batch  86  lignes=  308  entrée=   20.5/s  traitées=    48.9/s  durée=6297 ms
+[suivi] silver_trips_clean batch  89  lignes=  309  entrée=   20.6/s  traitées=   181.9/s  durée=1699 ms
+[suivi] gold_kpi_city_10min batch  84  lignes=  239  entrée=   19.9/s  traitées=    23.6/s  durée=10106 ms
+[suivi] gold_kpi_city_sliding batch  84  lignes=  308  entrée=   20.5/s  traitées=    31.2/s  durée=9886 ms
+[suivi] gold_user_sessions batch  87  lignes=  309  entrée=   20.6/s  traitées=    39.1/s  durée=7893 ms
+[suivi] silver_trips_clean batch  90  lignes=  316  entrée=   21.1/s  traitées=   215.7/s  durée=1465 ms
+[suivi] gold_kpi_city_10min batch  85  lignes=  309  entrée=   20.6/s  traitées=    29.7/s  durée=10389 ms
+[suivi] gold_kpi_city_sliding batch  85  lignes=  309  entrée=   20.6/s  traitées=    30.2/s  durée=10246 ms
+[suivi] gold_user_sessions batch  88  lignes=  316  entrée=   21.1/s  traitées=    43.8/s  durée=7222 ms
+[suivi] silver_trips_clean batch  91  lignes=  324  entrée=   21.6/s  traitées=   213.7/s  durée=1516 ms
+[suivi] gold_kpi_city_10min batch  86  lignes=  316  entrée=   21.1/s  traitées=    27.8/s  durée=11384 ms
+[suivi] gold_kpi_city_sliding batch  86  lignes=  316  entrée=   21.1/s  traitées=    28.2/s  durée=11205 ms
+[suivi] gold_user_sessions batch  89  lignes=  324  entrée=   21.6/s  traitées=    51.6/s  durée=6272 ms
+[suivi] silver_trips_clean batch  92  lignes=  345  entrée=   23.0/s  traitées=   197.9/s  durée=1743 ms
+[suivi] gold_kpi_city_10min batch  87  lignes=  324  entrée=   21.6/s  traitées=    29.4/s  durée=11018 ms
+[suivi] gold_kpi_city_sliding batch  87  lignes=  324  entrée=   21.6/s  traitées=    29.9/s  durée=10833 ms
+[suivi] silver_trips_clean batch  93  lignes=  297  entrée=   19.8/s  traitées=   184.4/s  durée=1611 ms
+[suivi] gold_kpi_city_10min batch  88  lignes=  345  entrée=   23.0/s  traitées=    30.1/s  durée=11478 ms
+[suivi] gold_kpi_city_sliding batch  88  lignes=  345  entrée=   23.0/s  traitées=    28.5/s  durée=12099 ms
+[suivi] gold_user_sessions batch  91  lignes=  297  entrée=   19.8/s  traitées=    38.1/s  durée=7790 ms
+[suivi] silver_trips_clean batch  94  lignes=  292  entrée=   19.5/s  traitées=   182.6/s  durée=1599 ms
+[suivi] gold_kpi_city_10min batch  89  lignes=  297  entrée=   19.8/s  traitées=    28.8/s  durée=10314 ms
+[suivi] gold_kpi_city_sliding batch  89  lignes=  297  entrée=   19.8/s  traitées=    29.3/s  durée=10149 ms
+[suivi] gold_user_sessions batch  92  lignes=  292  entrée=   19.5/s  traitées=    41.8/s  durée=6991 ms
+26/12/15 12:18:55 WARN TaskSetManager: Lost task 42.0 in stage 3201.0 (TID 23737) (172.19.0.5 executor 1): TaskKilled (Stage cancelled: Job 1586 cancelled part of cancelled job group 201dd64c-db12-4b9a-b49b-e0d5fa7841fa)
+26/12/15 12:18:55 ERROR TorrentBroadcast: Store broadcast broadcast_5098 fail, remove all pieces of the broadcast
+26/12/15 12:18:55 ERROR DeltaFileFormatWriter: Aborting job fd1ff500-a1cc-4160-a8fa-03c4f70c2fb0.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.tryAcquireSharedNanos(AbstractQueuedSynchronizer.java:1081)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:248)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:263)
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:48)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.updateBlockInfo(BlockManagerMaster.scala:105)
+	at org.apache.spark.storage.BlockManager.tryToReportBlockStatus(BlockManager.scala:870)
+	at org.apache.spark.storage.BlockManager.reportBlockStatus(BlockManager.scala:849)
+	at org.apache.spark.storage.BlockManager$BlockStoreUpdater.$anonfun$save$1(BlockManager.scala:416)
+	at org.apache.spark.storage.BlockManager.org$apache$spark$storage$BlockManager$$doPut(BlockManager.scala:1524)
+	at org.apache.spark.storage.BlockManager$BlockStoreUpdater.save(BlockManager.scala:380)
+	at org.apache.spark.storage.BlockManager.putBytes(BlockManager.scala:1468)
+	at org.apache.spark.broadcast.TorrentBroadcast.$anonfun$writeBlocks$1(TorrentBroadcast.scala:171)
+	at org.apache.spark.broadcast.TorrentBroadcast.$anonfun$writeBlocks$1$adapted(TorrentBroadcast.scala:165)
+	at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
+	at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
+	at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
+	at org.apache.spark.broadcast.TorrentBroadcast.writeBlocks(TorrentBroadcast.scala:165)
+	at org.apache.spark.broadcast.TorrentBroadcast.<init>(TorrentBroadcast.scala:99)
+	at org.apache.spark.broadcast.TorrentBroadcastFactory.newBroadcast(TorrentBroadcastFactory.scala:38)
+	at org.apache.spark.broadcast.BroadcastManager.newBroadcast(BroadcastManager.scala:78)
+	at org.apache.spark.SparkContext.broadcastInternal(SparkContext.scala:1657)
+	at org.apache.spark.SparkContext.broadcast(SparkContext.scala:1639)
+	at org.apache.spark.sql.execution.datasources.parquet.ParquetFileFormat.buildReaderWithPartitionValues(ParquetFileFormat.scala:163)
+	at org.apache.spark.sql.delta.DeltaParquetFileFormat.buildReaderWithPartitionValues(DeltaParquetFileFormat.scala:169)
+	at org.apache.spark.sql.execution.FileSourceScanExec.inputRDD$lzycompute(DataSourceScanExec.scala:548)
+	at org.apache.spark.sql.execution.FileSourceScanExec.inputRDD(DataSourceScanExec.scala:537)
+	at org.apache.spark.sql.execution.FileSourceScanExec.doExecuteColumnar(DataSourceScanExec.scala:587)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeColumnar$1(SparkPlan.scala:222)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.executeColumnar(SparkPlan.scala:218)
+	at org.apache.spark.sql.execution.InputAdapter.doExecuteColumnar(WholeStageCodegenExec.scala:521)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeColumnar$1(SparkPlan.scala:222)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.executeColumnar(SparkPlan.scala:218)
+	at org.apache.spark.sql.execution.ColumnarToRowExec.inputRDDs(Columnar.scala:209)
+	at org.apache.spark.sql.execution.ProjectExec.inputRDDs(basicPhysicalOperators.scala:51)
+	at org.apache.spark.sql.execution.WholeStageCodegenExec.doExecute(WholeStageCodegenExec.scala:751)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.execution.exchange.ShuffleExchangeExec.inputRDD$lzycompute(ShuffleExchangeExec.scala:141)
+	at org.apache.spark.sql.execution.exchange.ShuffleExchangeExec.inputRDD(ShuffleExchangeExec.scala:141)
+	at org.apache.spark.sql.execution.exchange.ShuffleExchangeExec.shuffleDependency$lzycompute(ShuffleExchangeExec.scala:175)
+	at org.apache.spark.sql.execution.exchange.ShuffleExchangeExec.shuffleDependency(ShuffleExchangeExec.scala:173)
+	at org.apache.spark.sql.execution.exchange.ShuffleExchangeExec.doExecute(ShuffleExchangeExec.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.execution.InputAdapter.inputRDD(WholeStageCodegenExec.scala:527)
+	at org.apache.spark.sql.execution.InputRDDCodegen.inputRDDs(WholeStageCodegenExec.scala:455)
+	at org.apache.spark.sql.execution.InputRDDCodegen.inputRDDs$(WholeStageCodegenExec.scala:454)
+	at org.apache.spark.sql.execution.InputAdapter.inputRDDs(WholeStageCodegenExec.scala:498)
+	at org.apache.spark.sql.execution.SortExec.inputRDDs(SortExec.scala:132)
+	at org.apache.spark.sql.execution.WholeStageCodegenExec.doExecute(WholeStageCodegenExec.scala:751)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.execution.InputAdapter.doExecute(WholeStageCodegenExec.scala:513)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.execution.joins.SortMergeJoinExec.inputRDDs(SortMergeJoinExec.scala:168)
+	at org.apache.spark.sql.execution.ProjectExec.inputRDDs(basicPhysicalOperators.scala:51)
+	at org.apache.spark.sql.execution.FilterExec.inputRDDs(basicPhysicalOperators.scala:242)
+	at org.apache.spark.sql.execution.ProjectExec.inputRDDs(basicPhysicalOperators.scala:51)
+	at org.apache.spark.sql.execution.WholeStageCodegenExec.doExecute(WholeStageCodegenExec.scala:751)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.doExecute(DeltaInvariantCheckerExec.scala:73)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
+	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
+	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:251)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:295)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:234)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:214)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$1(TransactionalWrite.scala:440)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:398)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:371)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:246)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:242)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:229)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:226)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:239)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:238)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.writeFiles(MergeIntoCommandBase.scala:285)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.writeFiles$(MergeIntoCommandBase.scala:273)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.writeFiles(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.merge.ClassicMergeExecutor.$anonfun$writeAllChanges$1(ClassicMergeExecutor.scala:461)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.executeThunk$1(MergeIntoCommandBase.scala:402)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.$anonfun$recordMergeOperation$7(MergeIntoCommandBase.scala:419)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withJobDescription(DeltaProgressReporter.scala:53)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withStatusCode(DeltaProgressReporter.scala:32)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withStatusCode$(DeltaProgressReporter.scala:27)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.withStatusCode(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.$anonfun$recordMergeOperation$6(MergeIntoCommandBase.scala:419)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile(DeltaLogging.scala:168)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile$(DeltaLogging.scala:166)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordFrameProfile(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.$anonfun$recordDeltaOperationInternal$1(DeltaLogging.scala:136)
+	at com.databricks.spark.util.DatabricksLogging.recordOperation(DatabricksLogging.scala:128)
+	at com.databricks.spark.util.DatabricksLogging.recordOperation$(DatabricksLogging.scala:117)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordOperation(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperationInternal(DeltaLogging.scala:135)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation(DeltaLogging.scala:125)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation$(DeltaLogging.scala:115)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordDeltaOperation(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.recordMergeOperation(MergeIntoCommandBase.scala:416)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.recordMergeOperation$(MergeIntoCommandBase.scala:380)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordMergeOperation(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.merge.ClassicMergeExecutor.writeAllChanges(ClassicMergeExecutor.scala:298)
+	at org.apache.spark.sql.delta.commands.merge.ClassicMergeExecutor.writeAllChanges$(ClassicMergeExecutor.scala:284)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.writeAllChanges(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.$anonfun$runMerge$6(MergeIntoCommand.scala:153)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withJobDescription(DeltaProgressReporter.scala:53)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withStatusCode(DeltaProgressReporter.scala:32)
+	at org.apache.spark.sql.delta.util.DeltaProgressReporter.withStatusCode$(DeltaProgressReporter.scala:27)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.withStatusCode(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.$anonfun$runMerge$2(MergeIntoCommand.scala:148)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.$anonfun$runMerge$2$adapted(MergeIntoCommand.scala:84)
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:227)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.$anonfun$runMerge$1(MergeIntoCommand.scala:84)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile(DeltaLogging.scala:168)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile$(DeltaLogging.scala:166)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordFrameProfile(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.$anonfun$recordDeltaOperationInternal$1(DeltaLogging.scala:136)
+	at com.databricks.spark.util.DatabricksLogging.recordOperation(DatabricksLogging.scala:128)
+	at com.databricks.spark.util.DatabricksLogging.recordOperation$(DatabricksLogging.scala:117)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordOperation(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperationInternal(DeltaLogging.scala:135)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation(DeltaLogging.scala:125)
+	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation$(DeltaLogging.scala:115)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.recordDeltaOperation(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.runMerge(MergeIntoCommand.scala:82)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.$anonfun$run$1(MergeIntoCommandBase.scala:174)
+	at org.apache.spark.sql.delta.commands.merge.MergeIntoMaterializeSource.runWithMaterializedSourceLostRetries(MergeIntoMaterializeSource.scala:106)
+	at org.apache.spark.sql.delta.commands.merge.MergeIntoMaterializeSource.runWithMaterializedSourceLostRetries$(MergeIntoMaterializeSource.scala:94)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.runWithMaterializedSourceLostRetries(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.run(MergeIntoCommandBase.scala:174)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommandBase.run$(MergeIntoCommandBase.scala:152)
+	at org.apache.spark.sql.delta.commands.MergeIntoCommand.run(MergeIntoCommand.scala:60)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+	at org.apache.spark.sql.Dataset.<init>(Dataset.scala:220)
+	at org.apache.spark.sql.Dataset$.$anonfun$ofRows$2(Dataset.scala:100)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.Dataset$.ofRows(Dataset.scala:97)
+	at org.apache.spark.sql.SparkSession.$anonfun$sql$1(SparkSession.scala:638)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.SparkSession.sql(SparkSession.scala:629)
+	at org.apache.spark.sql.SparkSession.sql(SparkSession.scala:659)
+	at jdk.internal.reflect.GeneratedMethodAccessor230.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:244)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy42.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:53)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:53)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:34)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+
+=== PREUVES ===
+  continuite_offsets                 True
+  fin_run1                           {'2': 816775, '1': 810779, '0': 814238}
+  debut_run2                         {'2': 816775, '1': 810779, '0': 814238}
+  offsets_kafka_a_l_arret            {'0': 814340, '1': 810867, '2': 816859}
+  offsets_kafka_au_redemarrage       {'0': 815150, '1': 811666, '2': 817636}
+  messages_rattrapes_1er_batch_run2  2664
+  messages_lus_total                 21058
+  messages_attendus_par_offsets      21058
+  aucune_perte_source                True
+  silver_apres_run1                  {'lignes': 19541, 'cles_distinctes': 19541}
+  silver_apres_run2                  {'lignes': 30299, 'cles_distinctes': 30299}
+  aucun_doublon_silver               True
+Mesures enregistrées dans /home/jovyan/work/rapport/mesures/partie5_reprise.json

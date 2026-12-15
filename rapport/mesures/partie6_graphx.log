@@ -1,0 +1,77 @@
+26/12/15 12:00:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 12:00:09 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+Spark context Web UI available at http://jupyter:4041
+Spark context available as 'sc' (master = spark://spark-master:7077, app id = app-20261215120009-0008).
+Spark session available as 'spark'.
+26/12/15 12:00:18 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[temps] construction du Graph                      4.772 s
+Sommets : 400 | arêtes (trajets) : 15207
+[temps] degrés (in/out)                            0.034 s
+[temps] PageRank GraphX (20 itérations)            5.619 s
+[temps] connectedComponents                        0.657 s
+Composantes connexes : 4
+  composante 321 -> Tanger
+  composante 231 -> Rabat
+  composante 1 -> Casablanca
+  composante 141 -> Marrakech
+Stations de référence : S-CAS-001 (Casablanca), S-MAR-001 (Marrakech), S-RAB-001 (Rabat), S-TNG-001 (Tanger)
+[temps] ShortestPaths vers les gares               0.589 s
++---------+----------+---------+--------+------------------+---------+----------+----------+--------------------------+
+|id       |city      |zone_type|capacity|pagerank_graphx   |in_degree|out_degree|composante|sauts_vers_gare_principale|
++---------+----------+---------+--------+------------------+---------+----------+----------+--------------------------+
+|S-MAR-004|Marrakech |tourisme |30      |3.527291163807856 |173      |154       |141       |1                         |
+|S-MAR-002|Marrakech |tourisme |34      |3.4688517901590603|168      |164       |141       |1                         |
+|S-CAS-002|Casablanca|gare     |36      |3.3006272590171655|145      |118       |1         |1                         |
+|S-MAR-001|Marrakech |gare     |36      |3.2504236405677442|134      |132       |141       |0                         |
+|S-RAB-001|Rabat     |gare     |36      |3.117969269715637 |123      |98        |231       |0                         |
+|S-MAR-005|Marrakech |tourisme |26      |3.106708886416243 |144      |148       |141       |1                         |
+|S-RAB-002|Rabat     |gare     |30      |2.908183237296813 |115      |87        |231       |1                         |
+|S-TNG-007|Tanger    |gare     |28      |2.8586753249484693|98       |86        |321       |1                         |
+|S-CAS-001|Casablanca|gare     |40      |2.8304453603823787|129      |138       |1         |0                         |
+|S-TNG-001|Tanger    |gare     |34      |2.729868169750129 |99       |106       |321       |0                         |
++---------+----------+---------+--------+------------------+---------+----------+----------+--------------------------+
+only showing top 10 rows
+
+Distribution des distances (sauts) vers la gare principale de la ville :
++----------+--------------------------+-----+
+|city      |sauts_vers_gare_principale|count|
++----------+--------------------------+-----+
+|Casablanca|0                         |1    |
+|Casablanca|1                         |64   |
+|Casablanca|2                         |75   |
+|Marrakech |0                         |1    |
+|Marrakech |1                         |66   |
+|Marrakech |2                         |23   |
+|Rabat     |0                         |1    |
+|Rabat     |1                         |63   |
+|Rabat     |2                         |26   |
+|Tanger    |0                         |1    |
+|Tanger    |1                         |47   |
+|Tanger    |2                         |32   |
++----------+--------------------------+-----+
+
+Écart max de PageRank (GraphX vs GraphFrames, après arrondi à 1e-4) : 0.0000
+Écart max de degrés : 0
+Somme des PageRank : GraphX 400.0 | GraphFrames 400.0 (400 sommets)
+Top 10 Marrakech GraphX      : S-MAR-004, S-MAR-002, S-MAR-001, S-MAR-005, S-MAR-008, S-MAR-087, S-MAR-066, S-MAR-047, S-MAR-013, S-MAR-052
+Top 10 Marrakech GraphFrames : S-MAR-004, S-MAR-002, S-MAR-001, S-MAR-005, S-MAR-008, S-MAR-087, S-MAR-066, S-MAR-047, S-MAR-013, S-MAR-052
+Classements identiques : true
++---------+---------------+------------------+-----------+---------+-----+
+|id       |zone_type      |pagerank_graphx   |pagerank_gf|in_degree|in_gf|
++---------+---------------+------------------+-----------+---------+-----+
+|S-MAR-004|tourisme       |3.527291163807856 |3.5273     |173      |173  |
+|S-MAR-002|tourisme       |3.4688517901590603|3.4689     |168      |168  |
+|S-MAR-001|gare           |3.2504236405677442|3.2504     |134      |134  |
+|S-MAR-005|tourisme       |3.106708886416243 |3.1067     |144      |144  |
+|S-MAR-008|gare           |2.2943614802005676|2.2944     |96       |96   |
+|S-MAR-087|centre_affaires|2.0293309661808205|2.0293     |83       |83   |
+|S-MAR-066|centre_affaires|1.832349486670519 |1.8323     |74       |74   |
+|S-MAR-047|centre_affaires|1.7763060751575808|1.7763     |75       |75   |
+|S-MAR-013|centre_affaires|1.7328250157756508|1.7328     |69       |69   |
+|S-MAR-052|centre_affaires|1.6914548494814226|1.6915     |70       |70   |
++---------+---------------+------------------+-----------+---------+-----+
+only showing top 10 rows
+
+Mesures enregistrées dans rapport/mesures/partie6_graphx.json

@@ -1,0 +1,619 @@
+{
+  "temps_s": {
+    "motif aller-retour": 0.21,
+    "motif boucle 3 stations": 0.336,
+    "degrés GraphFrames (in/out)": 0.694,
+    "PageRank GraphFrames (20 itérations)": 5.669
+  },
+  "controle_par_ville": [
+    {
+      "city": "Casablanca",
+      "sommets": 140,
+      "aretes": 4111,
+      "trajets": 5692
+    },
+    {
+      "city": "Marrakech",
+      "sommets": 90,
+      "aretes": 2205,
+      "trajets": 3491
+    },
+    {
+      "city": "Rabat",
+      "sommets": 90,
+      "aretes": 2269,
+      "trajets": 3273
+    },
+    {
+      "city": "Tanger",
+      "sommets": 80,
+      "aretes": 1769,
+      "trajets": 2751
+    }
+  ],
+  "orphelines_exclues": 28,
+  "nb_trajets_termines": 15612,
+  "nb_trajets_graphe": 15207,
+  "nb_boucles_balades": 377,
+  "nb_aretes": 10354,
+  "nb_aller_retour": 2252,
+  "nb_boucles_3": 34611,
+  "nb_corridors": 3,
+  "top_boucles_3": [
+    {
+      "city": "Marrakech",
+      "station_a": "S-MAR-002",
+      "station_b": "S-MAR-004",
+      "station_c": "S-MAR-005",
+      "flux_min": 108,
+      "total": 327
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-038",
+      "station_b": "S-TNG-059",
+      "station_c": "S-TNG-045",
+      "flux_min": 5,
+      "total": 20
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-030",
+      "station_b": "S-TNG-045",
+      "station_c": "S-TNG-038",
+      "flux_min": 5,
+      "total": 16
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-030",
+      "station_b": "S-TNG-049",
+      "station_c": "S-TNG-038",
+      "flux_min": 5,
+      "total": 16
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-038",
+      "station_b": "S-TNG-045",
+      "station_c": "S-TNG-049",
+      "flux_min": 4,
+      "total": 18
+    }
+  ],
+  "top_aller_retour": [
+    {
+      "city": "Marrakech",
+      "station_a": "S-MAR-002",
+      "station_b": "S-MAR-004",
+      "a_vers_b": 110,
+      "b_vers_a": 2,
+      "total": 112
+    },
+    {
+      "city": "Marrakech",
+      "station_a": "S-MAR-004",
+      "station_b": "S-MAR-005",
+      "a_vers_b": 108,
+      "b_vers_a": 4,
+      "total": 112
+    },
+    {
+      "city": "Marrakech",
+      "station_a": "S-MAR-002",
+      "station_b": "S-MAR-005",
+      "a_vers_b": 1,
+      "b_vers_a": 109,
+      "total": 110
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-001",
+      "station_b": "S-TNG-055",
+      "a_vers_b": 8,
+      "b_vers_a": 6,
+      "total": 14
+    },
+    {
+      "city": "Tanger",
+      "station_a": "S-TNG-038",
+      "station_b": "S-TNG-045",
+      "a_vers_b": 8,
+      "b_vers_a": 5,
+      "total": 13
+    }
+  ],
+  "top_corridors": [
+    {
+      "src": "S-MAR-002",
+      "dst": "S-MAR-004",
+      "city": "Marrakech",
+      "nb_trajets": 110,
+      "duree_moy_s": 1169.9,
+      "distance_moy_km": 2.92
+    },
+    {
+      "src": "S-MAR-005",
+      "dst": "S-MAR-002",
+      "city": "Marrakech",
+      "nb_trajets": 109,
+      "duree_moy_s": 1781.3,
+      "distance_moy_km": 4.56
+    },
+    {
+      "src": "S-MAR-004",
+      "dst": "S-MAR-005",
+      "city": "Marrakech",
+      "nb_trajets": 108,
+      "duree_moy_s": 1865.6,
+      "distance_moy_km": 4.77
+    }
+  ],
+  "top_sources": [
+    {
+      "id": "S-CAS-074",
+      "city": "Casablanca",
+      "zone_type": "residentiel",
+      "capacity": 20,
+      "arrivees": 0,
+      "departs": 108,
+      "solde_net": -108,
+      "solde_relatif_jour": -0.771
+    },
+    {
+      "id": "S-TNG-004",
+      "city": "Tanger",
+      "zone_type": "tourisme",
+      "capacity": 18,
+      "arrivees": 10,
+      "departs": 35,
+      "solde_net": -25,
+      "solde_relatif_jour": -0.198
+    },
+    {
+      "id": "S-CAS-134",
+      "city": "Casablanca",
+      "zone_type": "centre_affaires",
+      "capacity": 30,
+      "arrivees": 46,
+      "departs": 71,
+      "solde_net": -25,
+      "solde_relatif_jour": -0.119
+    },
+    {
+      "id": "S-TNG-038",
+      "city": "Tanger",
+      "zone_type": "centre_affaires",
+      "capacity": 26,
+      "arrivees": 46,
+      "departs": 70,
+      "solde_net": -24,
+      "solde_relatif_jour": -0.132
+    },
+    {
+      "id": "S-CAS-050",
+      "city": "Casablanca",
+      "zone_type": "centre_affaires",
+      "capacity": 20,
+      "arrivees": 32,
+      "departs": 54,
+      "solde_net": -22,
+      "solde_relatif_jour": -0.157
+    }
+  ],
+  "top_puits": [
+    {
+      "id": "S-CAS-128",
+      "city": "Casablanca",
+      "zone_type": "commercial",
+      "capacity": 23,
+      "arrivees": 85,
+      "departs": 49,
+      "solde_net": 36,
+      "solde_relatif_jour": 0.224
+    },
+    {
+      "id": "S-CAS-005",
+      "city": "Casablanca",
+      "zone_type": "centre_affaires",
+      "capacity": 32,
+      "arrivees": 92,
+      "departs": 57,
+      "solde_net": 35,
+      "solde_relatif_jour": 0.156
+    },
+    {
+      "id": "S-MAR-087",
+      "city": "Marrakech",
+      "zone_type": "centre_affaires",
+      "capacity": 27,
+      "arrivees": 83,
+      "departs": 50,
+      "solde_net": 33,
+      "solde_relatif_jour": 0.175
+    },
+    {
+      "id": "S-CAS-003",
+      "city": "Casablanca",
+      "zone_type": "gare",
+      "capacity": 28,
+      "arrivees": 107,
+      "departs": 75,
+      "solde_net": 32,
+      "solde_relatif_jour": 0.163
+    },
+    {
+      "id": "S-MAR-008",
+      "city": "Marrakech",
+      "zone_type": "gare",
+      "capacity": 24,
+      "arrivees": 96,
+      "departs": 64,
+      "solde_net": 32,
+      "solde_relatif_jour": 0.19
+    }
+  ],
+  "pendulaire": [
+    {
+      "zone_type": "centre_affaires",
+      "matin": 258.3,
+      "journee": 46.6,
+      "soir": -263.3,
+      "nuit": -29.4
+    },
+    {
+      "zone_type": "residentiel",
+      "matin": -270.1,
+      "journee": -72.3,
+      "soir": 237.1,
+      "nuit": 17.3
+    },
+    {
+      "zone_type": "universite",
+      "matin": 25.4,
+      "journee": 1.1,
+      "soir": -27.0,
+      "nuit": -4.0
+    }
+  ],
+  "top_pagerank": [
+    {
+      "id": "S-MAR-004",
+      "city": "Marrakech",
+      "zone_type": "tourisme",
+      "capacity": 30,
+      "pagerank": 3.5273,
+      "inDegree": 173,
+      "outDegree": 154,
+      "rang_ville": 1
+    },
+    {
+      "id": "S-MAR-002",
+      "city": "Marrakech",
+      "zone_type": "tourisme",
+      "capacity": 34,
+      "pagerank": 3.4689,
+      "inDegree": 168,
+      "outDegree": 164,
+      "rang_ville": 2
+    },
+    {
+      "id": "S-CAS-002",
+      "city": "Casablanca",
+      "zone_type": "gare",
+      "capacity": 36,
+      "pagerank": 3.3006,
+      "inDegree": 145,
+      "outDegree": 118,
+      "rang_ville": 1
+    },
+    {
+      "id": "S-MAR-001",
+      "city": "Marrakech",
+      "zone_type": "gare",
+      "capacity": 36,
+      "pagerank": 3.2504,
+      "inDegree": 134,
+      "outDegree": 132,
+      "rang_ville": 3
+    },
+    {
+      "id": "S-RAB-001",
+      "city": "Rabat",
+      "zone_type": "gare",
+      "capacity": 36,
+      "pagerank": 3.118,
+      "inDegree": 123,
+      "outDegree": 98,
+      "rang_ville": 1
+    },
+    {
+      "id": "S-MAR-005",
+      "city": "Marrakech",
+      "zone_type": "tourisme",
+      "capacity": 26,
+      "pagerank": 3.1067,
+      "inDegree": 144,
+      "outDegree": 148,
+      "rang_ville": 4
+    },
+    {
+      "id": "S-RAB-002",
+      "city": "Rabat",
+      "zone_type": "gare",
+      "capacity": 30,
+      "pagerank": 2.9082,
+      "inDegree": 115,
+      "outDegree": 87,
+      "rang_ville": 2
+    },
+    {
+      "id": "S-TNG-007",
+      "city": "Tanger",
+      "zone_type": "gare",
+      "capacity": 28,
+      "pagerank": 2.8587,
+      "inDegree": 98,
+      "outDegree": 86,
+      "rang_ville": 1
+    },
+    {
+      "id": "S-CAS-001",
+      "city": "Casablanca",
+      "zone_type": "gare",
+      "capacity": 40,
+      "pagerank": 2.8304,
+      "inDegree": 129,
+      "outDegree": 138,
+      "rang_ville": 2
+    },
+    {
+      "id": "S-TNG-001",
+      "city": "Tanger",
+      "zone_type": "gare",
+      "capacity": 34,
+      "pagerank": 2.7299,
+      "inDegree": 99,
+      "outDegree": 106,
+      "rang_ville": 2
+    }
+  ],
+  "nb_alertes": 15,
+  "tournees": [
+    {
+      "city": "Casablanca",
+      "period": "journee",
+      "depuis": "S-CAS-043",
+      "vers": "S-CAS-074",
+      "velos_par_jour": 2.6,
+      "distance_km": 7.1,
+      "motif": "reapprovisionner S-CAS-074"
+    },
+    {
+      "city": "Casablanca",
+      "period": "journee",
+      "depuis": "S-CAS-128",
+      "vers": "S-CAS-074",
+      "velos_par_jour": 2.3,
+      "distance_km": 5.4,
+      "motif": "reapprovisionner S-CAS-074"
+    },
+    {
+      "city": "Casablanca",
+      "period": "journee",
+      "depuis": "S-CAS-088",
+      "vers": "S-CAS-074",
+      "velos_par_jour": 0.7,
+      "distance_km": 6.1,
+      "motif": "reapprovisionner S-CAS-074"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-026",
+      "vers": "S-TNG-077",
+      "velos_par_jour": 2.6,
+      "distance_km": 3.1,
+      "motif": "delester S-TNG-026"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-026",
+      "vers": "S-TNG-034",
+      "velos_par_jour": 2.4,
+      "distance_km": 1.3,
+      "motif": "delester S-TNG-026"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-026",
+      "vers": "S-TNG-054",
+      "velos_par_jour": 0.4,
+      "distance_km": 3.3,
+      "motif": "delester S-TNG-026"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-046",
+      "vers": "S-TNG-056",
+      "velos_par_jour": 2.3,
+      "distance_km": 3.2,
+      "motif": "delester S-TNG-046"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-046",
+      "vers": "S-TNG-071",
+      "velos_par_jour": 2.1,
+      "distance_km": 2.6,
+      "motif": "delester S-TNG-046"
+    },
+    {
+      "city": "Tanger",
+      "period": "matin",
+      "depuis": "S-TNG-046",
+      "vers": "S-TNG-054",
+      "velos_par_jour": 1.0,
+      "distance_km": 3.0,
+      "motif": "delester S-TNG-046"
+    },
+    {
+      "city": "Marrakech",
+      "period": "soir",
+      "depuis": "S-MAR-008",
+      "vers": "S-MAR-037",
+      "velos_par_jour": 2.9,
+      "distance_km": 1.2,
+      "motif": "reapprovisionner S-MAR-037"
+    },
+    {
+      "city": "Marrakech",
+      "period": "soir",
+      "depuis": "S-MAR-039",
+      "vers": "S-MAR-037",
+      "velos_par_jour": 2.4,
+      "distance_km": 1.0,
+      "motif": "reapprovisionner S-MAR-037"
+    },
+    {
+      "city": "Marrakech",
+      "period": "matin",
+      "depuis": "S-MAR-052",
+      "vers": "S-MAR-042",
+      "velos_par_jour": 3.0,
+      "distance_km": 5.0,
+      "motif": "delester S-MAR-052"
+    },
+    {
+      "city": "Marrakech",
+      "period": "matin",
+      "depuis": "S-MAR-052",
+      "vers": "S-MAR-050",
+      "velos_par_jour": 1.9,
+      "distance_km": 5.1,
+      "motif": "delester S-MAR-052"
+    },
+    {
+      "city": "Casablanca",
+      "period": "matin",
+      "depuis": "S-CAS-023",
+      "vers": "S-CAS-074",
+      "velos_par_jour": 4.1,
+      "distance_km": 5.9,
+      "motif": "reapprovisionner S-CAS-074"
+    },
+    {
+      "city": "Marrakech",
+      "period": "matin",
+      "depuis": "S-MAR-082",
+      "vers": "S-MAR-069",
+      "velos_par_jour": 2.4,
+      "distance_km": 4.1,
+      "motif": "delester S-MAR-082"
+    },
+    {
+      "city": "Marrakech",
+      "period": "matin",
+      "depuis": "S-MAR-082",
+      "vers": "S-MAR-051",
+      "velos_par_jour": 1.3,
+      "distance_km": 4.1,
+      "motif": "delester S-MAR-082"
+    },
+    {
+      "city": "Rabat",
+      "period": "matin",
+      "depuis": "S-RAB-050",
+      "vers": "S-RAB-044",
+      "velos_par_jour": 3.0,
+      "distance_km": 4.9,
+      "motif": "reapprovisionner S-RAB-044"
+    },
+    {
+      "city": "Casablanca",
+      "period": "matin",
+      "depuis": "S-CAS-089",
+      "vers": "S-CAS-027",
+      "velos_par_jour": 2.7,
+      "distance_km": 5.9,
+      "motif": "reapprovisionner S-CAS-027"
+    },
+    {
+      "city": "Marrakech",
+      "period": "soir",
+      "depuis": "S-MAR-039",
+      "vers": "S-MAR-037",
+      "velos_par_jour": 2.7,
+      "distance_km": 1.0,
+      "motif": "delester S-MAR-039"
+    },
+    {
+      "city": "Casablanca",
+      "period": "soir",
+      "depuis": "S-CAS-027",
+      "vers": "S-CAS-134",
+      "velos_par_jour": 2.4,
+      "distance_km": 4.5,
+      "motif": "delester S-CAS-027"
+    },
+    {
+      "city": "Marrakech",
+      "period": "matin",
+      "depuis": "S-MAR-052",
+      "vers": "S-MAR-051",
+      "velos_par_jour": 2.3,
+      "distance_km": 4.0,
+      "motif": "reapprovisionner S-MAR-051"
+    },
+    {
+      "city": "Casablanca",
+      "period": "matin",
+      "depuis": "S-CAS-016",
+      "vers": "S-CAS-020",
+      "velos_par_jour": 2.0,
+      "distance_km": 4.3,
+      "motif": "reapprovisionner S-CAS-020"
+    },
+    {
+      "city": "Rabat",
+      "period": "soir",
+      "depuis": "S-RAB-048",
+      "vers": "S-RAB-056",
+      "velos_par_jour": 2.0,
+      "distance_km": 6.3,
+      "motif": "delester S-RAB-048"
+    },
+    {
+      "city": "Tanger",
+      "period": "soir",
+      "depuis": "S-TNG-035",
+      "vers": "S-TNG-038",
+      "velos_par_jour": 2.0,
+      "distance_km": 6.1,
+      "motif": "delester S-TNG-035"
+    }
+  ],
+  "drain_S_CAS_074": {
+    "id": "S-CAS-074",
+    "city": "Casablanca",
+    "zone_type": "residentiel",
+    "capacity": 20,
+    "arrivees": 0,
+    "departs": 108,
+    "solde_net": -108,
+    "solde_relatif_jour": -0.771
+  },
+  "boucle_touristique": {
+    "city": "Marrakech",
+    "station_a": "S-MAR-002",
+    "station_b": "S-MAR-004",
+    "station_c": "S-MAR-005",
+    "flux_min": 108,
+    "total": 327
+  },
+  "q75_pagerank": 1.3121
+}

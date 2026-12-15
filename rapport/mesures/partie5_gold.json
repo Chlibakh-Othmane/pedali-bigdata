@@ -1,0 +1,785 @@
+{
+  "silver_par_ville": [
+    {
+      "city": "Tanger",
+      "count": 5090
+    },
+    {
+      "city": "Marrakech",
+      "count": 6761
+    },
+    {
+      "city": "Casablanca",
+      "count": 10794
+    },
+    {
+      "city": "Rabat",
+      "count": 6137
+    }
+  ],
+  "kpi_city_10min": [
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Rabat",
+      "nb_trajets_termines": 632,
+      "ca_mad": 9085.14,
+      "duree_moy_s": 975.2
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Casablanca",
+      "nb_trajets_termines": 1145,
+      "ca_mad": 18759.33,
+      "duree_moy_s": 1151.0
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Marrakech",
+      "nb_trajets_termines": 727,
+      "ca_mad": 10294.23,
+      "duree_moy_s": 1030.0
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Tanger",
+      "nb_trajets_termines": 571,
+      "ca_mad": 8484.07,
+      "duree_moy_s": 1002.8
+    },
+    {
+      "window_start": "2026-12-15 12:00:00",
+      "window_end": "2026-12-15 12:10:00",
+      "city": "Marrakech",
+      "nb_trajets_termines": 883,
+      "ca_mad": 12583.68,
+      "duree_moy_s": 1008.1
+    },
+    {
+      "window_start": "2026-12-15 12:00:00",
+      "window_end": "2026-12-15 12:10:00",
+      "city": "Casablanca",
+      "nb_trajets_termines": 1324,
+      "ca_mad": 21042.12,
+      "duree_moy_s": 1134.9
+    },
+    {
+      "window_start": "2026-12-15 12:00:00",
+      "window_end": "2026-12-15 12:10:00",
+      "city": "Rabat",
+      "nb_trajets_termines": 780,
+      "ca_mad": 11037.73,
+      "duree_moy_s": 960.1
+    },
+    {
+      "window_start": "2026-12-15 12:00:00",
+      "window_end": "2026-12-15 12:10:00",
+      "city": "Tanger",
+      "nb_trajets_termines": 595,
+      "ca_mad": 8130.37,
+      "duree_moy_s": 928.7
+    },
+    {
+      "window_start": "2026-12-15 11:50:00",
+      "window_end": "2026-12-15 12:00:00",
+      "city": "Casablanca",
+      "nb_trajets_termines": 1005,
+      "ca_mad": 16004.88,
+      "duree_moy_s": 1109.1
+    },
+    {
+      "window_start": "2026-12-15 11:50:00",
+      "window_end": "2026-12-15 12:00:00",
+      "city": "Tanger",
+      "nb_trajets_termines": 470,
+      "ca_mad": 6513.86,
+      "duree_moy_s": 953.9
+    },
+    {
+      "window_start": "2026-12-15 11:50:00",
+      "window_end": "2026-12-15 12:00:00",
+      "city": "Marrakech",
+      "nb_trajets_termines": 612,
+      "ca_mad": 8356.98,
+      "duree_moy_s": 964.1
+    },
+    {
+      "window_start": "2026-12-15 11:50:00",
+      "window_end": "2026-12-15 12:00:00",
+      "city": "Rabat",
+      "nb_trajets_termines": 575,
+      "ca_mad": 8195.12,
+      "duree_moy_s": 958.5
+    }
+  ],
+  "kpi_city_sliding": [
+    {
+      "window_start": "2026-12-15 12:15:00",
+      "window_end": "2026-12-15 12:25:00",
+      "city": "Tanger",
+      "nb_evenements": 721,
+      "nb_pannes": 11,
+      "nb_annulations": 20,
+      "taux_pannes": 0.0153,
+      "taux_annulation": 0.0277
+    },
+    {
+      "window_start": "2026-12-15 12:15:00",
+      "window_end": "2026-12-15 12:25:00",
+      "city": "Casablanca",
+      "nb_evenements": 1512,
+      "nb_pannes": 13,
+      "nb_annulations": 18,
+      "taux_pannes": 0.0086,
+      "taux_annulation": 0.0119
+    },
+    {
+      "window_start": "2026-12-15 12:15:00",
+      "window_end": "2026-12-15 12:25:00",
+      "city": "Marrakech",
+      "nb_evenements": 983,
+      "nb_pannes": 5,
+      "nb_annulations": 20,
+      "taux_pannes": 0.0051,
+      "taux_annulation": 0.0203
+    },
+    {
+      "window_start": "2026-12-15 12:15:00",
+      "window_end": "2026-12-15 12:25:00",
+      "city": "Rabat",
+      "nb_evenements": 813,
+      "nb_pannes": 8,
+      "nb_annulations": 10,
+      "taux_pannes": 0.0098,
+      "taux_annulation": 0.0123
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Rabat",
+      "nb_evenements": 1965,
+      "nb_pannes": 14,
+      "nb_annulations": 32,
+      "taux_pannes": 0.0071,
+      "taux_annulation": 0.0163
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Casablanca",
+      "nb_evenements": 3641,
+      "nb_pannes": 35,
+      "nb_annulations": 63,
+      "taux_pannes": 0.0096,
+      "taux_annulation": 0.0173
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Marrakech",
+      "nb_evenements": 2296,
+      "nb_pannes": 17,
+      "nb_annulations": 31,
+      "taux_pannes": 0.0074,
+      "taux_annulation": 0.0135
+    },
+    {
+      "window_start": "2026-12-15 12:10:00",
+      "window_end": "2026-12-15 12:20:00",
+      "city": "Tanger",
+      "nb_evenements": 1731,
+      "nb_pannes": 19,
+      "nb_annulations": 48,
+      "taux_pannes": 0.011,
+      "taux_annulation": 0.0277
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Casablanca",
+      "nb_evenements": 4252,
+      "nb_pannes": 37,
+      "nb_annulations": 89,
+      "taux_pannes": 0.0087,
+      "taux_annulation": 0.0209
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Rabat",
+      "nb_evenements": 2402,
+      "nb_pannes": 15,
+      "nb_annulations": 40,
+      "taux_pannes": 0.0062,
+      "taux_annulation": 0.0167
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Tanger",
+      "nb_evenements": 2028,
+      "nb_pannes": 18,
+      "nb_annulations": 51,
+      "taux_pannes": 0.0089,
+      "taux_annulation": 0.0251
+    },
+    {
+      "window_start": "2026-12-15 12:05:00",
+      "window_end": "2026-12-15 12:15:00",
+      "city": "Marrakech",
+      "nb_evenements": 2696,
+      "nb_pannes": 22,
+      "nb_annulations": 36,
+      "taux_pannes": 0.0082,
+      "taux_annulation": 0.0134
+    }
+  ],
+  "user_sessions": [
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-44592",
+      "city": "Casablanca",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:07:24",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-35348",
+      "city": "Casablanca",
+      "nb_trajets": 2,
+      "duree_session_s": 185
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-37048",
+      "city": "Rabat",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-32783",
+      "city": "Casablanca",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:07:47",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-34262",
+      "city": "Casablanca",
+      "nb_trajets": 1,
+      "duree_session_s": 162
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-23305",
+      "city": "Rabat",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-34051",
+      "city": "Rabat",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:02:00",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-33310",
+      "city": "Tanger",
+      "nb_trajets": 2,
+      "duree_session_s": 509
+    },
+    {
+      "session_debut": "2026-12-15 12:10:02",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-11887",
+      "city": "Marrakech",
+      "nb_trajets": 1,
+      "duree_session_s": 27
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-21476",
+      "city": "Rabat",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:10:29",
+      "session_fin": "2026-12-15 12:15:29",
+      "user_id": "U-40730",
+      "city": "Casablanca",
+      "nb_trajets": 1,
+      "duree_session_s": 0
+    },
+    {
+      "session_debut": "2026-12-15 12:08:10",
+      "session_fin": "2026-12-15 12:15:28",
+      "user_id": "U-24135",
+      "city": "Marrakech",
+      "nb_trajets": 2,
+      "duree_session_s": 138
+    }
+  ],
+  "history": [
+    {
+      "version": 88,
+      "timestamp": "2026-12-15 12:18:39",
+      "operation": "MERGE"
+    },
+    {
+      "version": 87,
+      "timestamp": "2026-12-15 12:18:26",
+      "operation": "MERGE"
+    },
+    {
+      "version": 86,
+      "timestamp": "2026-12-15 12:18:10",
+      "operation": "MERGE"
+    },
+    {
+      "version": 85,
+      "timestamp": "2026-12-15 12:17:56",
+      "operation": "MERGE"
+    },
+    {
+      "version": 84,
+      "timestamp": "2026-12-15 12:17:40",
+      "operation": "MERGE"
+    },
+    {
+      "version": 83,
+      "timestamp": "2026-12-15 12:17:24",
+      "operation": "MERGE"
+    },
+    {
+      "version": 82,
+      "timestamp": "2026-12-15 12:17:10",
+      "operation": "MERGE"
+    },
+    {
+      "version": 81,
+      "timestamp": "2026-12-15 12:17:02",
+      "operation": "MERGE"
+    },
+    {
+      "version": 80,
+      "timestamp": "2026-12-15 12:16:37",
+      "operation": "MERGE"
+    },
+    {
+      "version": 79,
+      "timestamp": "2026-12-15 12:16:20",
+      "operation": "MERGE"
+    },
+    {
+      "version": 78,
+      "timestamp": "2026-12-15 12:16:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 77,
+      "timestamp": "2026-12-15 12:15:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 76,
+      "timestamp": "2026-12-15 12:15:35",
+      "operation": "MERGE"
+    },
+    {
+      "version": 75,
+      "timestamp": "2026-12-15 12:15:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 74,
+      "timestamp": "2026-12-15 12:15:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 73,
+      "timestamp": "2026-12-15 12:14:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 72,
+      "timestamp": "2026-12-15 12:14:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 71,
+      "timestamp": "2026-12-15 12:14:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 70,
+      "timestamp": "2026-12-15 12:14:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 69,
+      "timestamp": "2026-12-15 12:13:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 68,
+      "timestamp": "2026-12-15 12:13:35",
+      "operation": "MERGE"
+    },
+    {
+      "version": 67,
+      "timestamp": "2026-12-15 12:13:20",
+      "operation": "MERGE"
+    },
+    {
+      "version": 66,
+      "timestamp": "2026-12-15 12:13:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 65,
+      "timestamp": "2026-12-15 12:12:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 64,
+      "timestamp": "2026-12-15 12:12:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 63,
+      "timestamp": "2026-12-15 12:12:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 62,
+      "timestamp": "2026-12-15 12:12:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 61,
+      "timestamp": "2026-12-15 12:11:55",
+      "operation": "MERGE"
+    },
+    {
+      "version": 60,
+      "timestamp": "2026-12-15 12:11:48",
+      "operation": "MERGE"
+    },
+    {
+      "version": 59,
+      "timestamp": "2026-12-15 12:09:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 58,
+      "timestamp": "2026-12-15 12:09:18",
+      "operation": "MERGE"
+    },
+    {
+      "version": 57,
+      "timestamp": "2026-12-15 12:09:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 56,
+      "timestamp": "2026-12-15 12:08:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 55,
+      "timestamp": "2026-12-15 12:08:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 54,
+      "timestamp": "2026-12-15 12:08:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 53,
+      "timestamp": "2026-12-15 12:08:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 52,
+      "timestamp": "2026-12-15 12:07:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 51,
+      "timestamp": "2026-12-15 12:07:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 50,
+      "timestamp": "2026-12-15 12:07:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 49,
+      "timestamp": "2026-12-15 12:07:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 48,
+      "timestamp": "2026-12-15 12:06:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 47,
+      "timestamp": "2026-12-15 12:06:35",
+      "operation": "MERGE"
+    },
+    {
+      "version": 46,
+      "timestamp": "2026-12-15 12:06:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 45,
+      "timestamp": "2026-12-15 12:06:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 44,
+      "timestamp": "2026-12-15 12:05:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 43,
+      "timestamp": "2026-12-15 12:05:36",
+      "operation": "MERGE"
+    },
+    {
+      "version": 42,
+      "timestamp": "2026-12-15 12:05:20",
+      "operation": "MERGE"
+    },
+    {
+      "version": 41,
+      "timestamp": "2026-12-15 12:05:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 40,
+      "timestamp": "2026-12-15 12:04:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 39,
+      "timestamp": "2026-12-15 12:04:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 38,
+      "timestamp": "2026-12-15 12:04:20",
+      "operation": "MERGE"
+    },
+    {
+      "version": 37,
+      "timestamp": "2026-12-15 12:04:06",
+      "operation": "MERGE"
+    },
+    {
+      "version": 36,
+      "timestamp": "2026-12-15 12:03:51",
+      "operation": "MERGE"
+    },
+    {
+      "version": 35,
+      "timestamp": "2026-12-15 12:03:36",
+      "operation": "MERGE"
+    },
+    {
+      "version": 34,
+      "timestamp": "2026-12-15 12:03:21",
+      "operation": "MERGE"
+    },
+    {
+      "version": 33,
+      "timestamp": "2026-12-15 12:03:11",
+      "operation": "MERGE"
+    },
+    {
+      "version": 32,
+      "timestamp": "2026-12-15 12:03:00",
+      "operation": "MERGE"
+    },
+    {
+      "version": 31,
+      "timestamp": "2026-12-15 12:01:07",
+      "operation": "MERGE"
+    },
+    {
+      "version": 30,
+      "timestamp": "2026-12-15 12:00:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 29,
+      "timestamp": "2026-12-15 12:00:36",
+      "operation": "MERGE"
+    },
+    {
+      "version": 28,
+      "timestamp": "2026-12-15 12:00:22",
+      "operation": "MERGE"
+    },
+    {
+      "version": 27,
+      "timestamp": "2026-12-15 12:00:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 26,
+      "timestamp": "2026-12-15 11:59:51",
+      "operation": "MERGE"
+    },
+    {
+      "version": 25,
+      "timestamp": "2026-12-15 11:59:35",
+      "operation": "MERGE"
+    },
+    {
+      "version": 24,
+      "timestamp": "2026-12-15 11:59:21",
+      "operation": "MERGE"
+    },
+    {
+      "version": 23,
+      "timestamp": "2026-12-15 11:59:04",
+      "operation": "MERGE"
+    },
+    {
+      "version": 22,
+      "timestamp": "2026-12-15 11:58:49",
+      "operation": "MERGE"
+    },
+    {
+      "version": 21,
+      "timestamp": "2026-12-15 11:58:34",
+      "operation": "MERGE"
+    },
+    {
+      "version": 20,
+      "timestamp": "2026-12-15 11:58:19",
+      "operation": "MERGE"
+    },
+    {
+      "version": 19,
+      "timestamp": "2026-12-15 11:58:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 18,
+      "timestamp": "2026-12-15 11:57:51",
+      "operation": "MERGE"
+    },
+    {
+      "version": 17,
+      "timestamp": "2026-12-15 11:57:36",
+      "operation": "MERGE"
+    },
+    {
+      "version": 16,
+      "timestamp": "2026-12-15 11:57:22",
+      "operation": "MERGE"
+    },
+    {
+      "version": 15,
+      "timestamp": "2026-12-15 11:57:07",
+      "operation": "MERGE"
+    },
+    {
+      "version": 14,
+      "timestamp": "2026-12-15 11:56:52",
+      "operation": "MERGE"
+    },
+    {
+      "version": 13,
+      "timestamp": "2026-12-15 11:56:37",
+      "operation": "MERGE"
+    },
+    {
+      "version": 12,
+      "timestamp": "2026-12-15 11:56:20",
+      "operation": "MERGE"
+    },
+    {
+      "version": 11,
+      "timestamp": "2026-12-15 11:56:05",
+      "operation": "MERGE"
+    },
+    {
+      "version": 10,
+      "timestamp": "2026-12-15 11:55:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 9,
+      "timestamp": "2026-12-15 11:55:35",
+      "operation": "MERGE"
+    },
+    {
+      "version": 8,
+      "timestamp": "2026-12-15 11:55:21",
+      "operation": "MERGE"
+    },
+    {
+      "version": 7,
+      "timestamp": "2026-12-15 11:55:06",
+      "operation": "MERGE"
+    },
+    {
+      "version": 6,
+      "timestamp": "2026-12-15 11:54:53",
+      "operation": "MERGE"
+    },
+    {
+      "version": 5,
+      "timestamp": "2026-12-15 11:54:44",
+      "operation": "MERGE"
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-15 11:53:50",
+      "operation": "MERGE"
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-15 11:53:36",
+      "operation": "MERGE"
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-15 11:53:21",
+      "operation": "MERGE"
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-15 11:53:09",
+      "operation": "MERGE"
+    },
+    {
+      "version": 0,
+      "timestamp": "2026-12-15 11:52:52",
+      "operation": "WRITE"
+    }
+  ]
+}

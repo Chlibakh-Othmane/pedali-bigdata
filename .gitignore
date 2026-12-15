@@ -11,3 +11,4 @@ rapport/rapport_jalon1.html
 notebooks/*-jvsc-*.ipynb
 # Documents personnels (non publiés)
 perso/
+rapport/*.html

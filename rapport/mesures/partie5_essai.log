@@ -1,0 +1,54 @@
+26/12/15 11:52:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 11:52:29 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Spark UI de cette application : http://localhost:4040
+Spark 3.5.6 | stations : 400
+26/12/15 11:52:34 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 11:52:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:52:35 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/15 11:52:35 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, group.id, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 11:52:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:52:35 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 11:52:36 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:52:36 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 11:52:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:52:39 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 11:52:52 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/15 11:52:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 15000 milliseconds, but spent 16985 milliseconds
+[suivi] silver_trips_clean batch   1  lignes=  211  entrée=   19.7/s  traitées=    63.1/s  durée=3346 ms
+[suivi] gold_kpi_city_10min batch   1  lignes=  224  entrée=   20.0/s  traitées=    35.4/s  durée=6331 ms
+[suivi] gold_kpi_city_sliding batch   0  lignes=    2  entrée=    0.0/s  traitées=     0.1/s  durée=16981 ms
+[suivi] gold_user_sessions batch   0  lignes=    3  entrée=    0.0/s  traitées=     0.3/s  durée=11430 ms
+[suivi] silver_trips_clean batch   2  lignes=  277  entrée=   19.9/s  traitées=   126.7/s  durée=2187 ms
+[suivi] gold_kpi_city_10min batch   2  lignes=  264  entrée=   20.5/s  traitées=    28.2/s  durée=9357 ms
+[suivi] gold_kpi_city_sliding batch   1  lignes=  342  entrée=   20.1/s  traitées=    23.6/s  durée=14470 ms
+[suivi] gold_user_sessions batch   2  lignes=  191  entrée=   20.6/s  traitées=    31.0/s  durée=6152 ms
+[suivi] silver_trips_clean batch   3  lignes=  302  entrée=   20.1/s  traitées=   217.9/s  durée=1386 ms
+[suivi] gold_kpi_city_10min batch   3  lignes=  302  entrée=   20.1/s  traitées=    41.8/s  durée=7221 ms
+[suivi] gold_kpi_city_sliding batch   3  lignes=  138  entrée=   19.4/s  traitées=    18.9/s  durée=7294 ms
+[suivi] gold_user_sessions batch   3  lignes=  302  entrée=   20.1/s  traitées=    60.8/s  durée=4969 ms
+[suivi] silver_trips_clean batch   4  lignes=  292  entrée=   19.5/s  traitées=   185.6/s  durée=1573 ms
+[suivi] gold_kpi_city_10min batch   4  lignes=  292  entrée=   19.5/s  traitées=    44.5/s  durée=6562 ms
+[suivi] gold_kpi_city_sliding batch   4  lignes=  292  entrée=   19.5/s  traitées=    44.0/s  durée=6641 ms
+[suivi] gold_user_sessions batch   4  lignes=  292  entrée=   19.5/s  traitées=    73.4/s  durée=3980 ms
+[suivi] silver_trips_clean batch   5  lignes=  277  entrée=   18.5/s  traitées=   247.3/s  durée=1120 ms
+[suivi] gold_kpi_city_10min batch   5  lignes=  277  entrée=   18.5/s  traitées=    45.3/s  durée=6113 ms
+[suivi] gold_kpi_city_sliding batch   5  lignes=  277  entrée=   18.5/s  traitées=    44.8/s  durée=6188 ms
+[suivi] gold_user_sessions batch   5  lignes=  277  entrée=   18.5/s  traitées=    76.2/s  durée=3637 ms

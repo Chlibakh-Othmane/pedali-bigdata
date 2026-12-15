@@ -27,12 +27,79 @@ LAKE = "s3a://lake"
 BRONZE_HISTORY = LAKE + "/bronze/history/trips_history.jsonl"
 BRONZE_STATIONS = LAKE + "/bronze/stations/stations.json"
 SILVER_HISTORY = LAKE + "/silver/trips_history"
+# Streaming (Parties 4 et 5)
+KAFKA_BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
+KAFKA_TOPIC = "trips"
+BRONZE_TRIPS_RAW = LAKE + "/bronze/trips_raw"
+CHECKPOINTS = LAKE + "/checkpoints"
 
-# Jars S3A téléchargés dans l'image Jupyter (voir Dockerfile.jupyter)
-JARS = [
+# Jars téléchargés dans l'image Jupyter (voir Dockerfile.jupyter) :
+# connecteur S3A (Parties 1 à 6) et connecteur Kafka (Parties 4 et 5).
+JARS = [j for j in [
     "/opt/jars/hadoop-aws-3.3.4.jar",
     "/opt/jars/aws-java-sdk-bundle-1.12.262.jar",
-]
+    "/opt/jars/spark-sql-kafka-0-10_2.12-3.5.6.jar",
+    "/opt/jars/spark-token-provider-kafka-0-10_2.12-3.5.6.jar",
+    "/opt/jars/kafka-clients-3.4.1.jar",
+    "/opt/jars/commons-pool2-2.11.1.jar",
+    "/opt/jars/delta-spark_2.12-3.2.1.jar",
+    "/opt/jars/delta-storage-3.2.1.jar",
+    "/opt/jars/graphframes-0.8.3-spark3.5-s_2.12.jar",
+] if os.path.exists(j)]
+DELTA_DISPONIBLE = any("delta-spark" in j for j in JARS)
+
+# Couches Silver / Gold du pipeline de production (Partie 5) et analyse de graphe (Partie 6)
+SILVER_TRIPS_CLEAN = LAKE + "/silver/trips_clean"
+GOLD_KPI_CITY_10MIN = LAKE + "/gold/kpi_city_10min"
+GOLD_GRAPH = LAKE + "/gold/graph_analysis"
+
+
+def trip_band_natif(col):
+    """Bande de durée (Partie 3) en expression Catalyst : court < 600 s,
+    moyen 600-1800 s inclus, long > 1800 s, null si pas de durée."""
+    from pyspark.sql import functions as F
+    return (F.when(col.isNull(), F.lit(None).cast("string"))
+             .when(col < 600, "court")
+             .when(col <= 1800, "moyen")
+             .otherwise("long"))
+
+
+def schema_stations():
+    from pyspark.sql.types import (StructType, StructField, StringType, IntegerType,
+                                   DoubleType)
+    return StructType([
+        StructField("station_id", StringType(), False),
+        StructField("name", StringType(), True),
+        StructField("city", StringType(), True),
+        StructField("district", StringType(), True),
+        StructField("zone_type", StringType(), True),
+        StructField("capacity", IntegerType(), True),
+        StructField("latitude", DoubleType(), True),
+        StructField("longitude", DoubleType(), True),
+    ])
+
+
+def schema_trajets():
+    """Schéma explicite d'un événement de trajet (défini en Partie 3, réutilisé en
+    Parties 4 et 5 par from_json). Fonction plutôt que constante : l'import de
+    pyspark.sql.types reste local et le schéma est identique partout."""
+    from pyspark.sql.types import (StructType, StructField, StringType, IntegerType,
+                                   DoubleType, TimestampType)
+    return StructType([
+        StructField("trip_id", StringType(), False),
+        StructField("user_id", StringType(), True),
+        StructField("vehicle_id", StringType(), True),
+        StructField("vehicle_type", StringType(), True),
+        StructField("start_station", StringType(), True),
+        StructField("end_station", StringType(), True),
+        StructField("city", StringType(), True),
+        StructField("status", StringType(), True),
+        StructField("duration_s", IntegerType(), True),
+        StructField("distance_km", DoubleType(), True),
+        StructField("battery_pct", IntegerType(), True),
+        StructField("price_mad", DoubleType(), True),
+        StructField("event_time", TimestampType(), True),
+    ])
 
 # Dossier des mesures (temps d'exécution, résultats) réutilisées dans le rapport
 WORK_DIR = os.environ.get("PEDALI_WORK", "/home/jovyan/work")
@@ -41,8 +108,15 @@ MESURES_DIR = os.path.join(WORK_DIR, "rapport", "mesures")
 
 def get_spark(app_name):
     """Crée (ou récupère) la SparkSession connectée au cluster standalone."""
+    builder = SparkSession.builder
+    if DELTA_DISPONIBLE:
+        # Delta Lake : extension SQL (DESCRIBE HISTORY, MERGE...) et catalogue Delta
+        builder = (builder
+                   .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
+                   .config("spark.sql.catalog.spark_catalog",
+                           "org.apache.spark.sql.delta.catalog.DeltaCatalog"))
     spark = (
-        SparkSession.builder
+        builder
         .appName(app_name)
         .master(MASTER_URL)
         # --- Réseau : le Driver tourne dans le conteneur "jupyter" -----------------

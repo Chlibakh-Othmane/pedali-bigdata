@@ -1,0 +1,22 @@
+### mc ls local/lake/checkpoints/silver_trips_clean/ (extrait)
+[2026-12-15 11:52:35 UTC]    45B STANDARD metadata
+[2026-12-15 12:19:35 UTC]     0B commits/
+[2026-12-15 12:19:35 UTC]     0B offsets/
+[2026-12-15 12:19:35 UTC]     0B sources/
+[2026-12-15 12:19:35 UTC]     0B state/
+
+### offsets/ : un fichier par micro-batch (5 derniers)
+[2026-12-15 12:17:45 UTC]   762B STANDARD 90
+[2026-12-15 12:18:00 UTC]   762B STANDARD 91
+[2026-12-15 12:18:15 UTC]   762B STANDARD 92
+[2026-12-15 12:18:30 UTC]   762B STANDARD 93
+[2026-12-15 12:18:45 UTC]   762B STANDARD 94
+
+### contenu de offsets/65 (1er batch après redémarrage)
+v1
+{"batchWatermarkMs":1797335969000,"batchTimestampMs":1797336703876,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.optimizer.pruneFiltersCanPruneStreamingSubplan":"false","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":817637,"1":811667,"0":815152}}
+
+### commits/65
+v1
+{"nextBatchWatermarkMs":1797336103000}

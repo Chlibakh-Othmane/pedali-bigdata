@@ -1,0 +1,12 @@
+{
+  "temps_s": {"construction": 4.771670259, "degres": 0.0340972, "pagerank_20_iter": 5.619284574,
+              "connected_components": 0.657308998, "shortest_paths": 0.588834498},
+  "nb_sommets": 400, "nb_aretes": 15207,
+  "nb_composantes": 4,
+  "stations_reference": ["S-CAS-001 (Casablanca)", "S-MAR-001 (Marrakech)", "S-RAB-001 (Rabat)", "S-TNG-001 (Tanger)"],
+  "ecart_pagerank_max": 4.981410261900576E-5, "ecart_degres_max": 0,
+  "somme_pr_graphx": 400.00000000000006, "somme_pr_graphframes": 400.0001999999997,
+  "top10_marrakech_graphx": ["S-MAR-004", "S-MAR-002", "S-MAR-001", "S-MAR-005", "S-MAR-008", "S-MAR-087", "S-MAR-066", "S-MAR-047", "S-MAR-013", "S-MAR-052"],
+  "top10_marrakech_graphframes": ["S-MAR-004", "S-MAR-002", "S-MAR-001", "S-MAR-005", "S-MAR-008", "S-MAR-087", "S-MAR-066", "S-MAR-047", "S-MAR-013", "S-MAR-052"],
+  "classements_identiques": true
+}

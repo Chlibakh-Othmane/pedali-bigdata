@@ -5,20 +5,49 @@ Binôme : **CHLIBAKH Othmane** et **NABIL Sara**
 Plateforme Big Data pour un service de vélos et trottinettes en libre-service
 (Casablanca, Rabat, Marrakech, Tanger) : Kafka → Spark → MinIO (Bronze / Silver / Gold).
 
-**Jalon 1 (ce dépôt)** : Parties 1, 2 et 3 (cluster, RDD, Spark SQL / DataFrames).
-Parties 4 à 6 (Structured Streaming, Delta Lake, GraphX / GraphFrames) : jalon 2.
+**Jalon 1** : Parties 1 à 3 (cluster, RDD, Spark SQL / DataFrames).
+**Jalon 2** : Parties 4 à 6 (Structured Streaming, pipeline Delta Lake, GraphFrames / GraphX).
+Rapport : [`rapport/rapport_final.pdf`](rapport/rapport_final.pdf).
 
 ## Architecture
 
 ```
-producer.py ──► Kafka (topic trips, 3 partitions)          [Parties 4-5]
-     │
-     └─ mode file ─► trips_history.jsonl ─► MinIO lake/bronze/history/
-                                                │
-             Spark standalone (1 Master + 2 Workers, Driver = Jupyter)
-                                                │
-                     lake/silver/trips_history/ (Parquet, partitionné par city)
+producer.py --mode kafka ──► Kafka trips (3 partitions) ──► Structured Streaming
+     │                                                    ├─► lake/bronze/trips_raw/      JSON brut      (P4)
+     │                                                    ├─► lake/silver/trips_clean/    Parquet city/date (P5)
+     │                                                    └─► lake/gold/kpi_city_10min/   Delta (MERGE)  (P5)
+     │                                                        lake/gold/kpi_city_sliding/, user_sessions/
+     └─ mode file ─► lake/bronze/history/ ─► RDD / DataFrames ─► lake/silver/trips_history/ (P2-P3)
+                                                                  └─► GraphFrames + GraphX ─► lake/gold/graph_analysis/ (P6)
+Checkpoints : lake/checkpoints/<requête>/
 ```
+
+## Parties 4 à 6 : lancement (PowerShell, racine du projet)
+
+```powershell
+# Producteur temps réel (20 événements/s), en arrière-plan dans le conteneur Jupyter
+docker exec -d -w /home/jovyan/work pedali-jupyter sh -c "python scripts/producer.py --mode kafka --rate 20 --bootstrap kafka:9092 --stations data/stations.json > /tmp/producer.log 2>&1"
+
+# Partie 4 : console (append) + Bronze JSON + comptages (complete) ; watermark ; mode continu
+docker exec -it -w /home/jovyan/work pedali-jupyter python scripts/partie4_streaming.py --demo console --duree 70
+docker exec -it -w /home/jovyan/work pedali-jupyter python scripts/partie4_streaming.py --demo watermark --duree 100
+docker exec -it -w /home/jovyan/work pedali-jupyter python scripts/partie4_streaming.py --demo continu --duree 25
+
+# Partie 5 : pipeline + arrêt 2 min + reprise (preuve exactly-once), puis relecture Gold et DESCRIBE HISTORY
+docker exec -it -w /home/jovyan/work pedali-jupyter python scripts/partie5_pipeline.py --etape reprise --duree 420 --pause 120
+docker exec -it -w /home/jovyan/work pedali-jupyter python scripts/partie5_pipeline.py --etape gold
+docker exec pedali-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --list
+
+# Partie 6 : GraphFrames (PySpark) puis GraphX (Scala, spark-shell)
+docker exec -w /home/jovyan/work pedali-jupyter python scripts/partie6_graphframes.py
+docker exec -w /home/jovyan/work pedali-jupyter sh scripts/partie6_graphx.sh
+
+# Arrêter le producteur
+docker exec pedali-jupyter pkill -f producer.py
+```
+
+Les sinks console écrivent sur la sortie du Driver : lancer ces démonstrations dans un
+terminal (`docker exec -it`), pas dans un notebook. Mesures et journaux : `rapport/mesures/`.
 
 | Service | Image | Ports (hôte) | Rôle |
 |---|---|---|---|
@@ -39,7 +68,11 @@ producer.py ──► Kafka (topic trips, 3 partitions)          [Parties 4-5]
 | `hadoop-aws` | 3.3.4 | connecteur S3A, même version que Hadoop |
 | `aws-java-sdk-bundle` | 1.12.262 | version attendue par hadoop-aws 3.3.4 |
 | Kafka | 3.9.1 (KRaft, sans ZooKeeper) | |
-| Python (image Jupyter) | pyspark 3.5.6, jupyterlab, nbconvert, boto3, kafka-python | |
+| `spark-sql-kafka-0-10_2.12` | 3.5.6 (+ kafka-clients 3.4.1, commons-pool2 2.11.1, token-provider 3.5.6) | source/sink Kafka (P4-P5) |
+| Delta Lake (`delta-spark_2.12`, `delta-storage`) | 3.2.1 | couche Gold, MERGE, DESCRIBE HISTORY (P5) |
+| GraphFrames | 0.8.3-spark3.5-s_2.12 | jar via `spark.jars`, module Python via `PYTHONPATH` (P6) |
+| GraphX / Scala | Spark 3.5.6 / Scala 2.12.18 | `spark-shell` embarqué par PySpark (P6) |
+| Python (image Jupyter) | pyspark 3.5.6, jupyterlab, nbconvert, boto3, kafka-python, numpy 1.24.4, matplotlib 3.7.5, networkx 3.1 | |
 
 Les jars S3A sont téléchargés **au build** de l'image Jupyter dans `/opt/jars` et passés via
 `spark.jars` : le Driver les distribue aux Executors (pas de résolution Ivy à chaque session).

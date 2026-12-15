@@ -1,0 +1,239 @@
+26/12/15 12:00:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 12:00:59 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/15 12:01:05 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Spark UI de cette application : http://localhost:4041
+
+==============================================================================
+1. Préparation des sommets et des arêtes
+==============================================================================
+Trajets terminés (Silver)     : 15612
+Arêtes orphelines exclues     : 28  (station d'arrivée absente du référentiel)
+Boucles (départ = arrivée)    : 377  -> traitées à part (balades)
+Trajets conservés (src <> dst): 15207
+Arêtes agrégées (src, dst)    : 10354   | par période : 12678
++---------+---------+---------+----------+-----------+---------------+
+|src      |dst      |city     |nb_trajets|duree_moy_s|distance_moy_km|
++---------+---------+---------+----------+-----------+---------------+
+|S-MAR-002|S-MAR-004|Marrakech|110       |1169.9     |2.92           |
+|S-MAR-005|S-MAR-002|Marrakech|109       |1781.3     |4.56           |
+|S-MAR-004|S-MAR-005|Marrakech|108       |1865.6     |4.77           |
+|S-TNG-001|S-TNG-055|Tanger   |8         |352.0      |1.08           |
+|S-TNG-059|S-TNG-045|Tanger   |8         |344.9      |1.13           |
++---------+---------+---------+----------+-----------+---------------+
+only showing top 5 rows
+
+
+==============================================================================
+2. GraphFrame et contrôles par ville
+==============================================================================
++----------+-------+------+-------+
+|      city|sommets|aretes|trajets|
++----------+-------+------+-------+
+|Casablanca|    140|  4111|   5692|
+| Marrakech|     90|  2205|   3491|
+|     Rabat|     90|  2269|   3273|
+|    Tanger|     80|  1769|   2751|
++----------+-------+------+-------+
+
+Arêtes orphelines dans le GraphFrame : 0
+Arêtes entre deux villes différentes : 0
+
+==============================================================================
+3a. Motifs : allers-retours (a)-[e1]->(b); (b)-[e2]->(a)
+==============================================================================
+[temps] motif aller-retour                         0.210 s
+Paires en aller-retour : 2252
++---------+---------+---------+--------+--------+-----+
+|city     |station_a|station_b|a_vers_b|b_vers_a|total|
++---------+---------+---------+--------+--------+-----+
+|Marrakech|S-MAR-002|S-MAR-004|110     |2       |112  |
+|Marrakech|S-MAR-004|S-MAR-005|108     |4       |112  |
+|Marrakech|S-MAR-002|S-MAR-005|1       |109     |110  |
+|Tanger   |S-TNG-001|S-TNG-055|8       |6       |14   |
+|Tanger   |S-TNG-038|S-TNG-045|8       |5       |13   |
+|Tanger   |S-TNG-038|S-TNG-049|6       |6       |12   |
+|Rabat    |S-RAB-001|S-RAB-024|5       |7       |12   |
+|Marrakech|S-MAR-001|S-MAR-043|5       |6       |11   |
++---------+---------+---------+--------+--------+-----+
+only showing top 8 rows
+
+
+==============================================================================
+3b. Motifs : boucles de 3 stations (a)->(b)->(c)->(a)
+==============================================================================
+[temps] motif boucle 3 stations                    0.336 s
+Boucles de 3 stations : 34611
++---------+---------+---------+---------+--------+-----+
+|city     |station_a|station_b|station_c|flux_min|total|
++---------+---------+---------+---------+--------+-----+
+|Marrakech|S-MAR-002|S-MAR-004|S-MAR-005|108     |327  |
+|Tanger   |S-TNG-038|S-TNG-059|S-TNG-045|5       |20   |
+|Tanger   |S-TNG-030|S-TNG-045|S-TNG-038|5       |16   |
+|Tanger   |S-TNG-030|S-TNG-049|S-TNG-038|5       |16   |
+|Tanger   |S-TNG-038|S-TNG-045|S-TNG-049|4       |18   |
+|Tanger   |S-TNG-005|S-TNG-059|S-TNG-045|4       |16   |
+|Rabat    |S-RAB-025|S-RAB-068|S-RAB-056|4       |16   |
+|Rabat    |S-RAB-001|S-RAB-073|S-RAB-042|4       |16   |
++---------+---------+---------+---------+--------+-----+
+only showing top 8 rows
+
+
+==============================================================================
+3c. Corridors très fréquentés (nb_trajets >= 25)
+==============================================================================
+Corridors : 3
++---------+---------+---------+----------+-----------+---------------+
+|src      |dst      |city     |nb_trajets|duree_moy_s|distance_moy_km|
++---------+---------+---------+----------+-----------+---------------+
+|S-MAR-002|S-MAR-004|Marrakech|110       |1169.9     |2.92           |
+|S-MAR-005|S-MAR-002|Marrakech|109       |1781.3     |4.56           |
+|S-MAR-004|S-MAR-005|Marrakech|108       |1865.6     |4.77           |
++---------+---------+---------+----------+-----------+---------------+
+
+
+==============================================================================
+3d. Degrés pondérés et solde net par station et par période
+==============================================================================
+[temps] degrés GraphFrames (in/out)                0.694 s
+Stations « sources » (se vident) :
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+|id       |city      |zone_type      |capacity|arrivees|departs|solde_net|solde_relatif_jour|
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+|S-CAS-074|Casablanca|residentiel    |20      |0       |108    |-108     |-0.771            |
+|S-TNG-004|Tanger    |tourisme       |18      |10      |35     |-25      |-0.198            |
+|S-CAS-134|Casablanca|centre_affaires|30      |46      |71     |-25      |-0.119            |
+|S-TNG-038|Tanger    |centre_affaires|26      |46      |70     |-24      |-0.132            |
+|S-CAS-050|Casablanca|centre_affaires|20      |32      |54     |-22      |-0.157            |
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+only showing top 5 rows
+
+Stations « puits » (saturent) :
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+|id       |city      |zone_type      |capacity|arrivees|departs|solde_net|solde_relatif_jour|
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+|S-CAS-128|Casablanca|commercial     |23      |85      |49     |36       |0.224             |
+|S-CAS-005|Casablanca|centre_affaires|32      |92      |57     |35       |0.156             |
+|S-MAR-087|Marrakech |centre_affaires|27      |83      |50     |33       |0.175             |
+|S-CAS-003|Casablanca|gare           |28      |107     |75     |32       |0.163             |
+|S-MAR-008|Marrakech |gare           |24      |96      |64     |32       |0.19              |
++---------+----------+---------------+--------+--------+-------+---------+------------------+
+only showing top 5 rows
+
+Solde net moyen par type de zone et par période (flux pendulaires) :
++---------------+------+-------+------+-----+
+|      zone_type| matin|journee|  soir| nuit|
++---------------+------+-------+------+-----+
+|centre_affaires| 258.3|   46.6|-263.3|-29.4|
+|    residentiel|-270.1|  -72.3| 237.1| 17.3|
+|     universite|  25.4|    1.1| -27.0| -4.0|
++---------------+------+-------+------+-----+
+
+
+==============================================================================
+4. Export pour GraphX (VertexId numérique)
+==============================================================================
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/15 12:01:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+Sommets : 400 | arêtes (1 par trajet) : 15207 -> s3a://lake/gold/graph_analysis/graphx_input/
+
+==============================================================================
+5. PageRank GraphFrames (multigraphe : 1 arête par trajet = pondération)
+==============================================================================
+[temps] PageRank GraphFrames (20 itérations)       5.669 s
++---------+----------+---------+--------+--------+--------+---------+
+|id       |city      |zone_type|capacity|pagerank|inDegree|outDegree|
++---------+----------+---------+--------+--------+--------+---------+
+|S-MAR-004|Marrakech |tourisme |30      |3.5273  |173     |154      |
+|S-MAR-002|Marrakech |tourisme |34      |3.4689  |168     |164      |
+|S-CAS-002|Casablanca|gare     |36      |3.3006  |145     |118      |
+|S-MAR-001|Marrakech |gare     |36      |3.2504  |134     |132      |
+|S-RAB-001|Rabat     |gare     |36      |3.118   |123     |98       |
+|S-MAR-005|Marrakech |tourisme |26      |3.1067  |144     |148      |
+|S-RAB-002|Rabat     |gare     |30      |2.9082  |115     |87       |
+|S-TNG-007|Tanger    |gare     |28      |2.8587  |98      |86       |
+|S-CAS-001|Casablanca|gare     |40      |2.8304  |129     |138      |
+|S-TNG-001|Tanger    |gare     |34      |2.7299  |99      |106      |
++---------+----------+---------+--------+--------+--------+---------+
+only showing top 10 rows
+
+
+==============================================================================
+6. Recommandations de rééquilibrage (seuil |solde/jour| >= 20% de la capacité)
+==============================================================================
+Stations en alerte (station x période) : 15
++----------+-------+---------+---------------+--------+----------+-------------+----------------+------------------------+
+|city      |period |id       |zone_type      |capacity|solde_jour|solde_relatif|action          |priorite                |
++----------+-------+---------+---------------+--------+----------+-------------+----------------+------------------------+
+|Casablanca|journee|S-CAS-074|residentiel    |20      |-5.57     |-0.279       |REAPPROVISIONNER|normale                 |
+|Casablanca|matin  |S-CAS-027|residentiel    |10      |-2.71     |-0.271       |REAPPROVISIONNER|normale                 |
+|Casablanca|matin  |S-CAS-074|residentiel    |20      |-4.14     |-0.207       |REAPPROVISIONNER|normale                 |
+|Casablanca|matin  |S-CAS-020|residentiel    |10      |-2.0      |-0.2         |REAPPROVISIONNER|normale                 |
+|Casablanca|soir   |S-CAS-027|residentiel    |10      |2.43      |0.243        |DELESTER        |normale                 |
+|Marrakech |matin  |S-MAR-051|residentiel    |11      |-2.29     |-0.208       |REAPPROVISIONNER|normale                 |
+|Marrakech |matin  |S-MAR-082|centre_affaires|18      |3.71      |0.206        |DELESTER        |haute (station centrale)|
+|Marrakech |matin  |S-MAR-052|centre_affaires|22      |4.86      |0.221        |DELESTER        |haute (station centrale)|
+|Marrakech |soir   |S-MAR-037|centre_affaires|22      |-5.29     |-0.24        |REAPPROVISIONNER|normale                 |
+|Marrakech |soir   |S-MAR-039|residentiel    |11      |2.71      |0.246        |DELESTER        |normale                 |
+|Rabat     |matin  |S-RAB-044|residentiel    |15      |-3.0      |-0.2         |REAPPROVISIONNER|normale                 |
+|Rabat     |soir   |S-RAB-048|residentiel    |10      |2.0       |0.2          |DELESTER        |normale                 |
+|Tanger    |matin  |S-TNG-026|centre_affaires|24      |5.43      |0.226        |DELESTER        |haute (station centrale)|
+|Tanger    |matin  |S-TNG-046|centre_affaires|22      |5.43      |0.247        |DELESTER        |haute (station centrale)|
+|Tanger    |soir   |S-TNG-035|residentiel    |10      |2.0       |0.2          |DELESTER        |normale                 |
++----------+-------+---------+---------------+--------+----------+-------------+----------------+------------------------+
+
+
+Tournées de camion proposées : 24
+  Casablanca journee  S-CAS-043 -> S-CAS-074  ~2.6 vélos/jour  (7.1 km)
+  Casablanca journee  S-CAS-128 -> S-CAS-074  ~2.3 vélos/jour  (5.4 km)
+  Casablanca journee  S-CAS-088 -> S-CAS-074  ~0.7 vélos/jour  (6.1 km)
+  Tanger     matin    S-TNG-026 -> S-TNG-077  ~2.6 vélos/jour  (3.1 km)
+  Tanger     matin    S-TNG-026 -> S-TNG-034  ~2.4 vélos/jour  (1.3 km)
+  Tanger     matin    S-TNG-026 -> S-TNG-054  ~0.4 vélos/jour  (3.3 km)
+  Tanger     matin    S-TNG-046 -> S-TNG-056  ~2.3 vélos/jour  (3.2 km)
+  Tanger     matin    S-TNG-046 -> S-TNG-071  ~2.1 vélos/jour  (2.6 km)
+  Tanger     matin    S-TNG-046 -> S-TNG-054  ~1.0 vélos/jour  (3.0 km)
+  Marrakech  soir     S-MAR-008 -> S-MAR-037  ~2.9 vélos/jour  (1.2 km)
+  Marrakech  soir     S-MAR-039 -> S-MAR-037  ~2.4 vélos/jour  (1.0 km)
+  Marrakech  matin    S-MAR-052 -> S-MAR-042  ~3.0 vélos/jour  (5.0 km)
+  Marrakech  matin    S-MAR-052 -> S-MAR-050  ~1.9 vélos/jour  (5.1 km)
+  Casablanca matin    S-CAS-023 -> S-CAS-074  ~4.1 vélos/jour  (5.9 km)
+  Marrakech  matin    S-MAR-082 -> S-MAR-069  ~2.4 vélos/jour  (4.1 km)
+
+==============================================================================
+6b. Vérification des scénarios injectés par producer.py
+==============================================================================
+Station qui se vide (S-CAS-074) : solde net -108 sur la semaine (-15.4 / jour, -77% de sa capacité) -> rang 1 des sources
+Boucle touristique S-MAR-002 -> 004 -> 005 : trouvée, flux minimal 108 trajets | top 3 des boucles : [('S-MAR-002', 'S-MAR-004', 'S-MAR-005'), ('S-TNG-038', 'S-TNG-059', 'S-TNG-045'), ('S-TNG-030', 'S-TNG-045', 'S-TNG-038')]
+Flux pendulaires (solde/jour) : résidentiel matin -270.1 / soir 237.1 ; centre d'affaires matin 258.3 / soir -263.3
+
+==============================================================================
+7. Export Gold lake/gold/graph_analysis/ (type_resultat / city)
+==============================================================================
+Export terminé.
+Visualisation enregistrée : /home/jovyan/work/rapport/captures/p6_reseau_marrakech.png
+Mesures enregistrées.

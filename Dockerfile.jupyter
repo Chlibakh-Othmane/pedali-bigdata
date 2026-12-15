@@ -34,6 +34,37 @@ RUN pip install --no-cache-dir \
     boto3 \
     kafka-python
 
+# Connecteur Kafka pour Structured Streaming (Parties 4 et 5), versions alignées sur
+# Spark 3.5.6 / Scala 2.12 : kafka-clients 3.4.1 et commons-pool2 2.11.1 sont les
+# dépendances déclarées par spark-sql-kafka 3.5.x. Couche placée APRÈS pip pour
+# réutiliser le cache Docker des couches précédentes.
+RUN M=https://repo1.maven.org/maven2 && \
+    curl -fsSL -o /opt/jars/spark-sql-kafka-0-10_2.12-3.5.6.jar \
+      $M/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.6/spark-sql-kafka-0-10_2.12-3.5.6.jar && \
+    curl -fsSL -o /opt/jars/spark-token-provider-kafka-0-10_2.12-3.5.6.jar \
+      $M/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.6/spark-token-provider-kafka-0-10_2.12-3.5.6.jar && \
+    curl -fsSL -o /opt/jars/kafka-clients-3.4.1.jar \
+      $M/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar && \
+    curl -fsSL -o /opt/jars/commons-pool2-2.11.1.jar \
+      $M/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar
+
+# Delta Lake 3.2.1 (compatible Spark 3.5) pour la couche Gold (Partie 5) et
+# GraphFrames 0.8.3 pour Spark 3.5 / Scala 2.12 (Partie 6). Le module Python
+# graphframes est embarqué dans le jar : on l'extrait et on l'ajoute au PYTHONPATH.
+RUN M=https://repo1.maven.org/maven2 && \
+    curl -fsSL -o /opt/jars/delta-spark_2.12-3.2.1.jar \
+      $M/io/delta/delta-spark_2.12/3.2.1/delta-spark_2.12-3.2.1.jar && \
+    curl -fsSL -o /opt/jars/delta-storage-3.2.1.jar \
+      $M/io/delta/delta-storage/3.2.1/delta-storage-3.2.1.jar && \
+    curl -fsSL -o /opt/jars/graphframes-0.8.3-spark3.5-s_2.12.jar \
+      https://repos.spark-packages.org/graphframes/graphframes/0.8.3-spark3.5-s_2.12/graphframes-0.8.3-spark3.5-s_2.12.jar && \
+    python -c "import zipfile; z=zipfile.ZipFile('/opt/jars/graphframes-0.8.3-spark3.5-s_2.12.jar'); [z.extract(n, '/opt/graphframes-py') for n in z.namelist() if n.startswith('graphframes/')]"
+ENV PYTHONPATH=/opt/graphframes-py
+# numpy : requis par pyspark.ml (importé par GraphFrames) ; matplotlib + networkx :
+# visualisation du réseau de stations (Partie 6). Côté Driver uniquement.
+# Versions fixées : dernières versions publiées pour Python 3.8.
+RUN pip install --no-cache-dir numpy==1.24.4 matplotlib==3.7.5 networkx==3.1
+
 WORKDIR /home/jovyan/work
 
 # 8888 : JupyterLab ; 4040-4042 : Spark UI de l'application (DAG, stages, SQL)

@@ -1,0 +1,140 @@
+26/12/15 11:28:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Spark UI de cette application : http://localhost:4040
+Spark 3.5.6 | Kafka kafka:9092 / topic trips | démo watermark
+26/12/15 11:28:23 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-3c0e8f8f-7dc3-4bd7-b5d0-5dcc3b19908c. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/15 11:28:23 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:28:24 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-61763c90-03c4-46ce-a9af-8b3cb77c1b74. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/15 11:28:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/15 11:28:24 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/15 11:28:24 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 0 : aucune ligne
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[suivi] fenetres_watermark batch   0  lignes=    3  entrée=    0.0/s  traitées=     0.3/s  durée=9899 ms
+[fenêtres Ville-Test] batch 1 : aucune ligne
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 2 : aucune ligne
+[suivi] fenetres_watermark batch   2  lignes=  122  entrée=   20.4/s  traitées=    93.0/s  durée=1312 ms
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 3 : aucune ligne
+[suivi] fenetres_watermark batch   3  lignes=  193  entrée=   19.3/s  traitées=   197.3/s  durée=978 ms
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 4 : aucune ligne
+[suivi] fenetres_watermark batch   4  lignes=  195  entrée=   19.5/s  traitées=   123.3/s  durée=1580 ms
+
+[watermark] avant injection : 2026-12-15T11:18:49.000Z
+
+[injection] T-RETARD-05MIN  event_time=2026-12-15T11:24:04Z  (envoyé à 11:29:04, retard 5 min)
+[injection] T-RETARD-15MIN  event_time=2026-12-15T11:14:04Z  (envoyé à 11:29:04, retard 15 min)
+-------------------------------------------
+Batch: 5
+-------------------------------------------
+[fenêtres Ville-Test] batch 5 : [('11:20', 1, ['T-RETARD-05MIN'])]
++--------------+-------------------+-----------------------+----------+
+|trip_id       |event_time         |kafka_ts               |retard_min|
++--------------+-------------------+-----------------------+----------+
+|T-RETARD-15MIN|2026-12-15 11:14:04|2026-12-15 11:29:04.922|15        |
+|T-RETARD-05MIN|2026-12-15 11:24:04|2026-12-15 11:29:04.907|5         |
++--------------+-------------------+-----------------------+----------+
+
+[suivi] fenetres_watermark batch   5  lignes=  192  entrée=   19.2/s  traitées=   170.8/s  durée=1124 ms
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 6 : aucune ligne
+[suivi] fenetres_watermark batch   6  lignes=  213  entrée=   21.3/s  traitées=   237.2/s  durée=898 ms
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 7 : aucune ligne
+[suivi] fenetres_watermark batch   7  lignes=  186  entrée=   18.6/s  traitées=   182.7/s  durée=1018 ms
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 8 : aucune ligne
+[suivi] fenetres_watermark batch   8  lignes=  204  entrée=   20.4/s  traitées=   140.5/s  durée=1452 ms
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 9 : aucune ligne
+[suivi] fenetres_watermark batch   9  lignes=  208  entrée=   20.8/s  traitées=   235.0/s  durée=885 ms
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 10 : aucune ligne
+[suivi] fenetres_watermark batch  10  lignes=  202  entrée=   20.2/s  traitées=   211.3/s  durée=956 ms
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-------+----------+--------+----------+
+|trip_id|event_time|kafka_ts|retard_min|
++-------+----------+--------+----------+
++-------+----------+--------+----------+
+
+[fenêtres Ville-Test] batch 11 : aucune ligne
+[suivi] fenetres_watermark batch  11  lignes=  189  entrée=   18.9/s  traitées=   202.6/s  durée=933 ms
+
+[bilan] lignes rejetées par le watermark (tout le flux) : 6
+Mesures enregistrées dans /home/jovyan/work/rapport/mesures/partie4_watermark.json

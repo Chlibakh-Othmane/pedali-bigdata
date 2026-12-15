@@ -1,0 +1,15 @@
+### Groupes de consommateurs Kafka pendant que le pipeline Spark tourne
+pedali-consumer-classique
+
+### describe pedali-silver (kafka.group.id du pipeline Spark)
+
+Error: Consumer group 'pedali-silver' does not exist.
+
+### describe pedali-consumer-classique (consommateur Kafka classique, 3000 messages lus)
+
+Consumer group 'pedali-consumer-classique' has no active members.
+
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-consumer-classique trips           2          2707            811589          808882          -               -               -
+pedali-consumer-classique trips           1          293             805524          805231          -               -               -
+pedali-consumer-classique trips           0          0               808857          808857          -               -               -

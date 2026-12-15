@@ -1,0 +1,169 @@
+{
+  "watermark_avant_injection": "2026-12-15T11:18:49.000Z",
+  "evenements_injectes": [
+    {
+      "trip_id": "T-RETARD-05MIN",
+      "user_id": "U-TEST",
+      "vehicle_id": "V-TEST",
+      "vehicle_type": "BIKE",
+      "start_station": "S-RAB-001",
+      "end_station": "S-RAB-002",
+      "city": "Ville-Test",
+      "status": "ENDED",
+      "duration_s": 600,
+      "distance_km": 2.0,
+      "battery_pct": null,
+      "price_mad": 6.0,
+      "event_time": "2026-12-15T11:24:04Z"
+    },
+    {
+      "trip_id": "T-RETARD-15MIN",
+      "user_id": "U-TEST",
+      "vehicle_id": "V-TEST",
+      "vehicle_type": "BIKE",
+      "start_station": "S-RAB-001",
+      "end_station": "S-RAB-002",
+      "city": "Ville-Test",
+      "status": "ENDED",
+      "duration_s": 600,
+      "distance_km": 2.0,
+      "battery_pct": null,
+      "price_mad": 6.0,
+      "event_time": "2026-12-15T11:14:04Z"
+    }
+  ],
+  "fenetres_emises": [
+    {
+      "batch": 5,
+      "fenetre_debut": "2026-12-15 11:20:00",
+      "fenetre_fin": "2026-12-15 11:25:00",
+      "nb": 1,
+      "trajets": [
+        "T-RETARD-05MIN"
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "requete": "fenetres_watermark",
+      "batch": 0,
+      "lignes": 3,
+      "entree_par_s": 0.0,
+      "traitees_par_s": 0.3,
+      "duree_batch_ms": 9899,
+      "watermark": "1970-01-01T00:00:00.000Z",
+      "lignes_en_etat": 2,
+      "rejetees_watermark": 0
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 2,
+      "lignes": 122,
+      "entree_par_s": 20.4,
+      "traitees_par_s": 93.0,
+      "duree_batch_ms": 1312,
+      "watermark": "2026-12-15T11:18:33.000Z",
+      "lignes_en_etat": 10,
+      "rejetees_watermark": 1
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 3,
+      "lignes": 193,
+      "entree_par_s": 19.3,
+      "traitees_par_s": 197.3,
+      "duree_batch_ms": 978,
+      "watermark": "2026-12-15T11:18:39.000Z",
+      "lignes_en_etat": 10,
+      "rejetees_watermark": 1
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 4,
+      "lignes": 195,
+      "entree_par_s": 19.5,
+      "traitees_par_s": 123.3,
+      "duree_batch_ms": 1580,
+      "watermark": "2026-12-15T11:18:49.000Z",
+      "lignes_en_etat": 10,
+      "rejetees_watermark": 0
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 5,
+      "lignes": 192,
+      "entree_par_s": 19.2,
+      "traitees_par_s": 170.8,
+      "duree_batch_ms": 1124,
+      "watermark": "2026-12-15T11:18:59.000Z",
+      "lignes_en_etat": 11,
+      "rejetees_watermark": 1
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 6,
+      "lignes": 213,
+      "entree_par_s": 21.3,
+      "traitees_par_s": 237.2,
+      "duree_batch_ms": 898,
+      "watermark": "2026-12-15T11:19:09.000Z",
+      "lignes_en_etat": 11,
+      "rejetees_watermark": 0
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 7,
+      "lignes": 186,
+      "entree_par_s": 18.6,
+      "traitees_par_s": 182.7,
+      "duree_batch_ms": 1018,
+      "watermark": "2026-12-15T11:19:19.000Z",
+      "lignes_en_etat": 12,
+      "rejetees_watermark": 2
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 8,
+      "lignes": 204,
+      "entree_par_s": 20.4,
+      "traitees_par_s": 140.5,
+      "duree_batch_ms": 1452,
+      "watermark": "2026-12-15T11:19:29.000Z",
+      "lignes_en_etat": 12,
+      "rejetees_watermark": 0
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 9,
+      "lignes": 208,
+      "entree_par_s": 20.8,
+      "traitees_par_s": 235.0,
+      "duree_batch_ms": 885,
+      "watermark": "2026-12-15T11:19:39.000Z",
+      "lignes_en_etat": 12,
+      "rejetees_watermark": 0
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 10,
+      "lignes": 202,
+      "entree_par_s": 20.2,
+      "traitees_par_s": 211.3,
+      "duree_batch_ms": 956,
+      "watermark": "2026-12-15T11:19:49.000Z",
+      "lignes_en_etat": 13,
+      "rejetees_watermark": 1
+    },
+    {
+      "requete": "fenetres_watermark",
+      "batch": 11,
+      "lignes": 189,
+      "entree_par_s": 18.9,
+      "traitees_par_s": 202.6,
+      "duree_batch_ms": 933,
+      "watermark": "2026-12-15T11:19:59.000Z",
+      "lignes_en_etat": 17,
+      "rejetees_watermark": 0
+    }
+  ]
+}
