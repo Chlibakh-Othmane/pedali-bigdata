@@ -7,9 +7,8 @@ Plateforme Big Data pour un service de vélos et trottinettes en libre-service
 
 **Jalon 1** : Parties 1 à 3 (cluster, RDD, Spark SQL / DataFrames).
 **Jalon 2** : Parties 4 à 6 (Structured Streaming, pipeline Delta Lake, GraphFrames / GraphX).
-Rapports : [`rapport/Rapport_Pedali_CHLIBAKH_NABIL.pdf`](rapport/Rapport_Pedali_CHLIBAKH_NABIL.pdf)
-(version détaillée, 21 pages, captures commentées) et
-[`rapport/rapport_final.pdf`](rapport/rapport_final.pdf) (version courte, 7 pages).
+Rapport : [`rapport/Rapport_Pedali_CHLIBAKH_NABIL.pdf`](rapport/Rapport_Pedali_CHLIBAKH_NABIL.pdf)
+(22 pages, explications et captures commentées des 6 parties).
 
 ## Architecture
 
