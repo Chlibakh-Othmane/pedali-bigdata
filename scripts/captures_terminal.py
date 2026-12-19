@@ -62,7 +62,7 @@ pre{{margin:0;padding:10px 14px;color:#cccccc;font:13px/18px Consolas,'Cascadia 
     hauteur = 60 + 18 * n + 20
     out = os.path.join(C, nom + ".png")
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                    "--user-data-dir=" + os.path.join(TMP, "profil"),
+                    "--user-data-dir=" + os.path.join(TMP, "profil_" + nom),
                     "--window-size={},{}".format(largeur, hauteur), "--screenshot=" + out,
                     "file:///" + h.replace("\\", "/")], check=False, capture_output=True)
     print(nom, "->", os.path.exists(out), "({} lignes)".format(n))

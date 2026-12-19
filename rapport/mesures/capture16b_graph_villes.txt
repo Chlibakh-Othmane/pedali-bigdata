@@ -1,0 +1,5 @@
+[2026-12-15 14:33:38 UTC]     0B STANDARD _SUCCESS
+[2026-12-19 15:35:40 UTC]     0B city=Casablanca/
+[2026-12-19 15:35:40 UTC]     0B city=Marrakech/
+[2026-12-19 15:35:40 UTC]     0B city=Rabat/
+[2026-12-19 15:35:40 UTC]     0B city=Tanger/

@@ -300,6 +300,16 @@ Un sink **console** n'offre pas cette garantie : après une panne, un batch rejo
 - 15 612 trajets terminés, dont on retire **28 arêtes orphelines** (station d'arrivée inconnue du référentiel) et **377 boucles** (départ = arrivée, des balades traitées à part) ;
 - les 15 207 trajets restants sont regroupés en **10 354 arêtes** pondérées par le nombre de trajets, et en arêtes par **période** de la journée (matin, journée, soir, nuit) pour repérer les trajets domicile-travail.
 
+**Modèle du graphe : schémas des sommets et des arêtes**
+
+| Table | Colonnes (type) | Rôle |
+|---|---|---|
+| **Sommets** (400 stations) | `id` (string, ex. S-MAR-002), `name`, `district`, `zone_type` (string), `capacity` (int), `latitude`, `longitude` (double), `city` | une station = un sommet ; `id` est la clé utilisée par GraphFrames |
+| **Arêtes TRIP agrégées** (12 678 lignes) | `src`, `dst` (string), `period` (matin / journee / soir / nuit), `nb_trajets` (long), `duree_moy_s`, `distance_moy_km` (double), `city` | une flèche départ → arrivée par couple de stations et par période, pondérée par le nombre de trajets |
+| **Arêtes GraphX** (15 207 lignes) | `src_vid`, `dst_vid` (long), `src`, `dst`, `city`, `period` | une arête par trajet, avec l'identifiant numérique `VertexId` exigé par GraphX |
+
+Les colonnes `src` et `dst` des arêtes pointent vers l'`id` des sommets : une arête dont l'une des deux extrémités n'existe pas dans les sommets est une **arête orpheline** (28 au total), retirée avant la construction du graphe.
+
 **Recherche de motifs avec GraphFrames.** La fonction `find()` cherche des formes dans le graphe :
 - les **allers-retours** `(a)→(b)` puis `(b)→(a)` : 2 252 paires de stations ;
 - les **boucles de 3 stations** `(a)→(b)→(c)→(a)` : la première de loin est **S-MAR-002 → S-MAR-004 → S-MAR-005**, avec au moins 108 trajets sur chaque flèche, contre 5 pour la suivante. C'est la **boucle touristique** injectée à Marrakech.
@@ -341,7 +351,11 @@ GraphFrames est plus simple à utiliser avec les DataFrames et idéal pour les m
 - **15 alertes**, par exemple réapprovisionner S-CAS-074 le matin et en journée, ou délester des centres d'affaires de Tanger et Marrakech le matin ;
 - **24 tournées de camion** proposées, en associant chaque station en manque à la station en excès la plus proche dans la même ville. Exemple : S-CAS-023 → S-CAS-074, environ 4 vélos par jour sur 5,9 km.
 
-Tous les résultats sont exportés en Parquet dans `lake/gold/graph_analysis/`, classés par type de résultat et par ville.
+**Exports Parquet.** Tous les résultats sont écrits en Parquet dans `lake/gold/graph_analysis/`, dans un dossier par **type de résultat** (sommets, arêtes, motifs, corridors, solde net, PageRank, métriques GraphX, alertes, tournées), puis un sous-dossier par **ville**. Un tableau de bord peut ainsi lire directement, par exemple, les alertes de Marrakech sans parcourir le reste.
+
+![Figure 18 – Exports Parquet du graphe dans MinIO (12 types de résultats, partitionnés par ville) et schémas réels des sommets et des arêtes](captures/16_p6_graph_exports_schemas.png)
+
+<div class="lire"><b>Comment lire la capture :</b> la première commande liste les 12 types de résultats exportés ; la deuxième montre le partitionnement par ville (<code>city=Casablanca/</code>, <code>city=Marrakech/</code>…) ; la troisième, les fichiers Parquet compressés (Snappy) d'un résultat. En bas, <code>printSchema()</code> affiche le schéma réel des sommets et des arêtes lus depuis ces exports.</div>
 
 <div class="retenir"><b class="t">À retenir :</b> l'analyse de graphe retrouve les trois scénarios cachés dans les données : la station qui se vide (S-CAS-074), la boucle touristique de Marrakech et les flux domicile-travail. GraphX et GraphFrames donnent des résultats identiques.</div>
 

@@ -1,0 +1,30 @@
+=== SOMMETS (stations) : 400 lignes ===
+root
+ |-- id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- district: string (nullable = true)
+ |-- zone_type: string (nullable = true)
+ |-- capacity: integer (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- city: string (nullable = true)
+
+=== ARETES agregees par periode : 12678 lignes ===
+root
+ |-- src: string (nullable = true)
+ |-- dst: string (nullable = true)
+ |-- period: string (nullable = true)
+ |-- nb_trajets: long (nullable = true)
+ |-- duree_moy_s: double (nullable = true)
+ |-- distance_moy_km: double (nullable = true)
+ |-- city: string (nullable = true)
+
+=== ARETES GraphX (1 par trajet) : 15207 lignes ===
+root
+ |-- src_vid: long (nullable = true)
+ |-- dst_vid: long (nullable = true)
+ |-- src: string (nullable = true)
+ |-- dst: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- period: string (nullable = true)
+
